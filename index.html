@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="الكنوز الأثرية - أكثر من مائة سؤال وجواب في العقيدة والسيرة والأذكار - موقع تفاعلي تعليمي للأطفال والكبار">
+<meta name="author" content="صلاح الدين عبد السلام العبيدي">
+<meta name="theme-color" content="#0f5132">
+<title>الكنوز الأثرية - سؤال وجواب في العقيدة والسيرة والأذكار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* ألوان رئيسية محدثة */
+  --question-color: #1a3a52;
+  --answer-color: #4a7c59;
+  --evidence-color: #8b6914;
+  --primary: #0f5132;
+  --primary-dark: #0a3a23;
+  --primary-light: #198754;
+  --accent: #d4af37;
+  --accent-dark: #b8941e;
+  --bg: #fdfaf3;
+  --bg-card: #ffffff;
+  --text: #2c3e50;
+  --text-soft: #4b5563;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --shadow: 0 4px 14px rgba(15, 81, 50, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 81, 50, 0.15);
+  --gradient: linear-gradient(135deg, #0f5132 0%, #198754 100%);
+  --gradient-gold: linear-gradient(135deg, #d4af37 0%, #f5d76e 100%);
+  --gradient-question: linear-gradient(135deg, #1a3a52 0%, #2c5f7f 100%);
+  --gradient-answer: linear-gradient(135deg, #4a7c59 0%, #5c9970 100%);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --question-color: #6ba3d6;
+  --answer-color: #7fba8f;
+  --evidence-color: #e6b84d;
+  --primary: #34d399;
+  --primary-dark: #10b981;
+  --primary-light: #6ee7b7;
+  --accent: #fbbf24;
+  --accent-dark: #f59e0b;
+  --bg: #0f172a;
+  --bg-card: #1e293b;
+  --text: #f1f5f9;
+  --text-soft: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --gradient: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+  --gradient-question: linear-gradient(135deg, #2c5f7f 0%, #1a3a52 100%);
+  --gradient-answer: linear-gradient(135deg, #5c9970 0%, #4a7c59 100%);
+}
+
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+html { 
+  scroll-behavior: smooth; 
+  -webkit-text-size-adjust: 100%; 
+}
+
+body {
+  font-family: 'Amiri', 'Cairo', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.95;
+  font-size: 18px;
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(15, 81, 50, 0.05) 0%, transparent 50%);
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    repeating-linear-gradient(90deg, transparent 0, transparent 49px, rgba(212, 175, 55, 0.02) 49px, rgba(212, 175, 55, 0.02) 50px),
+    repeating-linear-gradient(0deg, transparent 0, transparent 49px, rgba(212, 175, 55, 0.02) 49px, rgba(212, 175, 55, 0.02) 50px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.3;
+}
+
+/* === HEADER === */
+.hero {
+  background: var(--gradient);
+  color: #fff;
+  padding: 3.5rem 1.5rem 4.5rem;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(15, 81, 50, 0.2);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0, transparent 35px, rgba(212, 175, 55, 0.08) 35px, rgba(212, 175, 55, 0.08) 36px);
+  pointer-events: none;
+  animation: shimmer 20s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-50px) translateY(-50px); }
+  100% { transform: translateX(50px) translateY(50px); }
+}
+
+.hero-content { 
+  position: relative; 
+  z-index: 1; 
+  max-width: 900px; 
+  margin: 0 auto; 
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(212, 175, 55, 0.25);
+  color: #f5d76e;
+  padding: 0.5rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 2px solid rgba(212, 175, 55, 0.5);
+  margin-bottom: 1.5rem;
+  font-family: 'Cairo', sans-serif;
+  backdrop-filter: blur(10px);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.hero h1 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-shadow: 0 3px 12px rgba(0,0,0,0.3);
+  letter-spacing: 1px;
+  line-height: 1.3;
+}
+
+.hero .subtitle {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  opacity: 0.95;
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+  color: #f5d76e;
+  line-height: 1.6;
+}
+
+.hero .author {
+  font-family: 'Amiri', serif;
+  font-size: 1.05rem;
+  opacity: 0.92;
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 2.5rem;
+}
+
+.stat-card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 2px solid rgba(255,255,255,0.25);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.8rem;
+  min-width: 140px;
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255,255,255,0.2);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.stat-card .num {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #f5d76e;
+  display: block;
+  font-family: 'Cairo', sans-serif;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.stat-card .label { 
+  font-family: 'Amiri', serif;
+  font-size: 0.95rem; 
+  opacity: 0.95;
+  margin-top: 0.3rem;
+}
+
+/* === CONTROLS BAR === */
+.controls {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-card);
+  border-bottom: 2px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 0.85rem 1rem;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.controls-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 240px;
+  position: relative;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 0.75rem 2.8rem 0.75rem 1.2rem;
+  border: 2px solid var(--border);
+  border-radius: 50px;
+  font-size: 1rem;
+  font-family: 'Amiri', 'Cairo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: var(--transition);
+}
+
+.search-box input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 5px rgba(15, 81, 50, 0.12);
+}
+
+.search-box .icon {
+  position: absolute;
+  right: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  pointer-events: none;
+}
+
+.btn-group { 
+  display: flex; 
+  gap: 0.6rem; 
+  flex-wrap: wrap; 
+}
+
+.btn {
+  padding: 0.65rem 1.2rem;
+  border: 2px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn:hover { 
+  border-color: var(--primary); 
+  color: var(--primary); 
+  transform: translateY(-2px); 
+  box-shadow: 0 4px 12px rgba(15, 81, 50, 0.15);
+}
+
+.btn.active { 
+  background: var(--primary); 
+  color: #fff; 
+  border-color: var(--primary); 
+}
+
+.btn-icon {
+  width: 44px; 
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  justify-content: center;
+}
+
+/* === LEVEL TABS === */
+.levels-nav {
+  max-width: 1200px;
+  margin: 2.5rem auto 1.5rem;
+  padding: 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  justify-content: center;
+}
+
+.level-tab {
+  padding: 0.7rem 1.5rem;
+  border: 2px solid var(--primary);
+  background: transparent;
+  color: var(--primary);
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.level-tab.active {
+  background: var(--gradient);
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+  transform: scale(1.05);
+}
+
+.level-tab:hover:not(.active) { 
+  background: rgba(15, 81, 50, 0.1); 
+  transform: translateY(-2px);
+}
+
+/* === MAIN CONTENT === */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.intro-card {
+  background: linear-gradient(135deg, #ffffff 0%, #fdfbf7 100%);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  margin: 1.5rem 0 2.5rem;
+  box-shadow: var(--shadow-lg);
+  border-right: 6px solid var(--accent);
+  position: relative;
+  overflow: hidden;
+}
+
+.intro-card::before {
+  content: "📜";
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  font-size: 180px;
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+.intro-card h2 {
+  font-family: 'Amiri', serif;
+  color: var(--primary);
+  font-size: 1.8rem;
+  margin-bottom: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  position: relative;
+  z-index: 1;
+}
+
+.intro-card p {
+  font-family: 'Amiri', serif;
+  color: var(--text-soft);
+  white-space: pre-line;
+  font-size: 1.1rem;
+  line-height: 2.2;
+  position: relative;
+  z-index: 1;
+}
+
+/* === LEVEL SECTION === */
+.level {
+  display: none;
+  animation: fadeIn 0.6s ease;
+}
+
+.level.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.level-header {
+  text-align: center;
+  margin: 2.5rem 0;
+  position: relative;
+}
+
+.level-header h2 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  color: var(--primary);
+  display: inline-block;
+  padding: 0 2rem;
+  position: relative;
+  background: var(--bg);
+  font-weight: 700;
+}
+
+.level-header::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0; 
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to right, transparent, var(--accent), transparent);
+  z-index: 0;
+}
+
+.level-header h2 { z-index: 1; position: relative; }
+
+/* === SECTION === */
+.section {
+  background: linear-gradient(135deg, #ffffff 0%, #fdfbf7 100%);
+  border-radius: var(--radius);
+  margin: 2rem 0;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  border: 2px solid var(--border);
+  transition: var(--transition);
+}
+
+.section:hover {
+  box-shadow: 0 8px 28px rgba(15, 81, 50, 0.12);
+  transform: translateY(-2px);
+}
+
+.section-header {
+  background: var(--gradient);
+  color: #fff;
+  padding: 1.4rem 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  cursor: pointer;
+  user-select: none;
+  transition: var(--transition);
+}
+
+.section-header:hover {
+  background: linear-gradient(135deg, #0a3a23 0%, #0f5132 100%);
+}
+
+.section-header h3 {
+  font-family: 'Amiri', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  flex: 1;
+  letter-spacing: 0.5px;
+}
+
+.section-icon {
+  font-size: 2rem;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.25));
+}
+
+.section-toggle {
+  font-size: 1.3rem;
+  transition: var(--transition);
+}
+
+.section.collapsed .section-toggle { 
+  transform: rotate(-90deg); 
+}
+
+.section.collapsed .section-body { 
+  display: none; 
+}
+
+.section-body { 
+  padding: 1.5rem 2rem 2rem; 
+}
+
+/* === QUESTION CARD === */
+.qa-card {
+  background: linear-gradient(135deg, #ffffff 0%, #fcfcfc 100%);
+  border-radius: var(--radius);
+  margin: 1.3rem 0;
+  border: 2px solid var(--border);
+  border-right: 5px solid var(--question-color);
+  transition: var(--transition);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.qa-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px);
+  border-right-color: var(--accent);
+}
+
+.question {
+  padding: 1.3rem 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 700;
+  color: var(--question-color);
+  font-size: 1.15rem;
+  line-height: 1.9;
+  transition: var(--transition);
+  font-family: 'Amiri', serif;
+  background: linear-gradient(135deg, rgba(26, 58, 82, 0.03) 0%, rgba(26, 58, 82, 0) 100%);
+}
+
+.question:hover { 
+  background: linear-gradient(135deg, rgba(26, 58, 82, 0.08) 0%, rgba(26, 58, 82, 0.02) 100%);
+}
+
+.q-num {
+  background: var(--gradient-question);
+  color: #fff;
+  min-width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(26, 58, 82, 0.3);
+  font-family: 'Cairo', sans-serif;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+
+.q-text { 
+  flex: 1; 
+  text-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.q-arrow {
+  color: var(--question-color);
+  font-size: 1.3rem;
+  transition: var(--transition);
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.qa-card.open .q-arrow { 
+  transform: rotate(180deg); 
+  opacity: 1;
+}
+
+.answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(135deg, rgba(74, 124, 89, 0.02) 0%, #ffffff 100%);
+}
+
+.qa-card.open .answer { 
+  max-height: 4000px; 
+}
+
+.answer-inner {
+  padding: 1.5rem 1.8rem 1.8rem;
+  border-top: 3px dashed rgba(74, 124, 89, 0.2);
+}
+
+.answer-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--gradient-answer);
+  color: #fff;
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  font-family: 'Cairo', sans-serif;
+  box-shadow: 0 2px 8px rgba(74, 124, 89, 0.3);
+}
+
+.answer-text {
+  color: var(--answer-color);
+  font-size: 1.1rem;
+  line-height: 2.2;
+  white-space: pre-line;
+  font-family: 'Amiri', serif;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+.evidence {
+  margin-top: 1.3rem;
+  padding: 1.3rem 1.5rem;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.12) 0%, rgba(184, 134, 11, 0.08) 100%);
+  border-radius: var(--radius-sm);
+  border-right: 4px solid var(--evidence-color);
+  font-family: 'Amiri', serif;
+  color: var(--evidence-color);
+  font-size: 1.05rem;
+  line-height: 2.2;
+  white-space: pre-line;
+  box-shadow: inset 0 2px 8px rgba(139, 105, 20, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.evidence::before {
+  content: "📖";
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 80px;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.evidence-label {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--evidence-color);
+  font-size: 0.95rem;
+  margin-bottom: 0.7rem;
+  font-family: 'Cairo', sans-serif;
+  background: rgba(212, 175, 55, 0.15);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+}
+
+[data-theme="dark"] .evidence-label { 
+  color: var(--accent); 
+  background: rgba(251, 191, 36, 0.15);
+}
+
+/* === FOOTER === */
+footer {
+  background: var(--gradient);
+  color: #fff;
+  padding: 3.5rem 1.5rem 2.5rem;
+  text-align: center;
+  margin-top: 5rem;
+  position: relative;
+  box-shadow: 0 -8px 24px rgba(15, 81, 50, 0.15);
+}
+
+footer h3 {
+  font-family: 'Amiri', serif;
+  margin-bottom: 1rem;
+  color: #f5d76e;
+  font-size: 1.8rem;
+}
+
+footer p { 
+  font-family: 'Amiri', serif;
+  opacity: 0.92; 
+  margin: 0.5rem 0; 
+  font-size: 1rem; 
+  line-height: 1.8;
+}
+
+footer .meta {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 2px solid rgba(255,255,255,0.2);
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* === SCROLL TO TOP === */
+.scroll-top {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--gradient);
+  color: #fff;
+  border: 3px solid rgba(255,255,255,0.3);
+  font-size: 1.4rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+  transition: var(--transition);
+}
+
+.scroll-top.show { display: flex; }
+
+.scroll-top:hover { 
+  transform: translateY(-5px) scale(1.05); 
+  box-shadow: 0 12px 32px rgba(15, 81, 50, 0.3);
+}
+
+/* === HIDDEN === */
+.hidden { display: none !important; }
+
+.no-results {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  font-family: 'Amiri', serif;
+}
+
+.highlight {
+  background: rgba(212, 175, 55, 0.45);
+  padding: 0 4px;
+  border-radius: 4px;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(212, 175, 55, 0.3);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  body { font-size: 16px; }
+  .hero { padding: 2.5rem 1rem 3.5rem; }
+  .stat-card { min-width: 110px; padding: 0.9rem 1.2rem; }
+  .stat-card .num { font-size: 1.8rem; }
+  main { padding: 1rem; }
+  .intro-card { padding: 1.5rem; }
+  .section-header { padding: 1.2rem 1.3rem; }
+  .section-header h3 { font-size: 1.3rem; }
+  .section-body { padding: 1rem 1.3rem 1.3rem; }
+  .question { padding: 1rem 1.2rem; font-size: 1.05rem; }
+  .q-num { min-width: 36px; height: 36px; font-size: 0.9rem; }
+  .answer-inner { padding: 1.2rem; }
+  .answer-text { font-size: 1rem; }
+  .evidence { padding: 1rem 1.2rem; font-size: 0.98rem; }
+  .scroll-top { bottom: 1rem; left: 1rem; width: 46px; height: 46px; }
+  .controls-inner { gap: 0.6rem; }
+  .btn { padding: 0.55rem 0.95rem; font-size: 0.9rem; }
+  .level-tab { padding: 0.6rem 1.2rem; font-size: 0.95rem; }
+}
+
+@media (max-width: 480px) {
+  body { font-size: 15px; }
+  .hero h1 { font-size: 1.9rem; }
+  .hero-stats { gap: 0.7rem; }
+  .hero-badge { font-size: 0.8rem; padding: 0.4rem 0.9rem; }
+  .btn-group { width: 100%; justify-content: center; }
+  .search-box { min-width: 100%; }
+  .section-header h3 { font-size: 1.15rem; }
+  .question { font-size: 1rem; }
+}
+
+/* === PRINT === */
+@media print {
+  .controls, .levels-nav, .scroll-top, footer { display: none !important; }
+  .level { display: block !important; page-break-after: always; }
+  .qa-card { break-inside: avoid; }
+  .qa-card .answer { max-height: none !important; }
+  .section-body { display: block !important; }
+  body { font-size: 14px; }
+  .question { font-size: 15px; }
+  .answer-text { font-size: 14px; }
+}
+
+/* Decorative ornament */
+.ornament {
+  text-align: center;
+  color: var(--accent);
+  font-size: 1.8rem;
+  margin: 1.5rem 0;
+  letter-spacing: 0.8rem;
+  opacity: 0.6;
+  font-family: 'Amiri', serif;
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">📚 منبر من منابر السنة</div>
+    <h1>الكُنُوزُ الأَثَرِيَّةُ</h1>
+    <p class="subtitle">أكثر من مائة سؤال وجواب في العقيدة والسيرة والأذكار</p>
+    <p class="author">تأليف: صلاح الدين عبد السلام العبيدي</p>
+    <p class="author" style="font-size:0.85rem;opacity:0.8">الطبعة الخامسة - 2024م / 1446هـ</p>
+    <div class="hero-stats">
+      <div class="stat-card"><span class="num">5</span><span class="label">مستويات</span></div>
+      <div class="stat-card"><span class="num">119</span><span class="label">سؤال وجواب</span></div>
+      <div class="stat-card"><span class="num">3</span><span class="label">أقسام لكل مستوى</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <div class="controls-inner">
+    <div class="search-box">
+      <span class="icon">🔍</span>
+      <input type="text" id="search" placeholder="ابحث عن سؤال أو كلمة...">
+    </div>
+    <div class="btn-group">
+      <button class="btn" id="expandAll" title="فتح الكل">📂 فتح الكل</button>
+      <button class="btn" id="collapseAll" title="طي الكل">📁 طي الكل</button>
+      <button class="btn btn-icon" id="themeToggle" title="تبديل الوضع">🌙</button>
+      <button class="btn btn-icon" id="printBtn" title="طباعة" onclick="window.print()">🖨️</button>
+    </div>
+  </div>
+</div>
+
+<!-- LEVELS NAV -->
+<nav class="levels-nav" id="levelsNav"></nav>
+
+<!-- MAIN -->
+<main>
+  <div class="intro-card">
+    <h2>📜 المُقَدِّمَة</h2>
+    <p>الحَمْدُ لِلَّهِ رَبِّ العَالَمِينَ، وَالصَّلاَةُ وَالسَّلاَمُ عَلَى نَبِيِّنَا مُحَمَّدٍ خَاتَمِ النَّبِيِّينَ، وَعَلَى آلِهِ وَأَصْحَابِهِ، وَمَنْ تَبِعَهُمْ بِإِحْسَانٍ إِلَى يَوْمِ الدِّينِ. أَمَّا بَعْدُ:<br><br>فَقَدْ كَانَ النَّبِيُّ ﷺ يَسْتَعْمِلُ عِدَّةَ أَسَالِيبَ فِي تَعْلِيمِ الصَّحَابَةِ، وَالَّتِي مِنْهَا أُسْلُوبُ السُّؤَالِ وَالجَوَابِ؛ لِمَا فِي ذَلِكَ مِنَ التَّشْوِيقِ وَشَحْذِ الأَذْهَانِ، وَتَرْسِيخِ المَعْنَى عَلَى أَفْضَلِ وَجْهٍ.<br><br>وَمِنْ هُنَا جَمَعْتُ هَذَا الكُتَيِّبَ عَلَى نَسَقِ السُّؤَالِ وَالجَوَابِ، وَسَمَّيْتُهُ بِـ "الكُنُوزِ الأَثَرِيَّةِ لِلْأَطْفَالِ" أَكْثَرُ مِنْ مَائَةِ سُؤَالٍ وَجَوَابٍ فِي العَقِيدَةِ وَالسِّيرَةِ وَالأَذْكَارِ، وَقَسَّمْتُهُ إِلَى ثَلَاثَةِ أَقْسَامٍ: العَقِيدَةُ، السِّيرَةُ، وَالأَذْكَارُ الشَّرْعِيَّةُ.</p>
+  </div>
+  <div class="ornament">۞ ۞ ۞</div>
+  <div id="levelsContainer"></div>
+  <div id="noResults" class="no-results hidden">
+    <p>🔎 لا توجد نتائج مطابقة لبحثك</p>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <h3>الكُنُوزُ الأَثَرِيَّةُ</h3>
+  <p>أكثر من مائة سؤال وجواب في العقيدة والسيرة والأذكار</p>
+  <p>📞 ‎00218 91 849 1000 &nbsp; | &nbsp; 📧 obaidisas@gmail.com</p>
+  <div class="meta">
+    <p>الطبعة الخامسة - 2024م / 1446هـ • ISBN 978-9959-9696-3-7</p>
+    <p>الناشر: الكنوز الأثرية</p>
+    <p style="margin-top:1rem;opacity:0.7;">© جميع الحقوق محفوظة - تم بناء هذا الموقع التعليمي للنفع العام</p>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" title="عد إلى الأعلى">↑</button>
+
+<script>
+const DATA = {
+  "title": "الكنوز الأثرية",
+  "subtitle": "أكثر من مائة سؤال وجواب في العقيدة والسيرة والأذكار",
+  "author": "صلاح الدين عبد السلام العبيدي",
+  "publisher": "الكنوز الأثرية",
+  "edition": "الطبعة الخامسة - 2024م / 1446هـ",
+  "isbn": "ISBN 978-9959-9696-3-7",
+  "introduction": "الحَمْدُ لِلَّهِ رَبِّ العَالَمِينَ، وَالصَّلاَةُ وَالسَّلاَمُ عَلَى نَبِيِّنَا مُحَمَّدٍ خَاتَمِ النَّبِيِّينَ، وَعَلَى آلِهِ وَأَصْحَابِهِ، وَمَنْ تَبِعَهُمْ بِإِحْسَانٍ إِلَى يَوْمِ الدِّينِ. أَمَّا بَعْدُ:\n\nفَقَدْ كَانَ النَّبِيُّ ﷺ يَسْتَعْمِلُ عِدَّةَ أَسَالِيبَ فِي تَعْلِيمِ الصَّحَابَةِ، وَالَّتِي مِنْهَا أُسْلُوبُ السُّؤَالِ وَالجَوَابِ؛ لِمَا فِي ذَلِكَ مِنَ التَّشْوِيقِ وَشَحْذِ الأَذْهَانِ، وَتَرْسِيخِ المَعْنَى عَلَى أَفْضَلِ وَجْهٍ.\n\nوَمِنْ هُنَا جَمَعْتُ هَذَا الكُتَيِّبَ عَلَى نَسَقِ السُّؤَالِ وَالجَوَابِ، وَسَمَّيْتُهُ بِـ \"الكُنُوزِ الأَثَرِيَّةِ لِلْأَطْفَالِ\" أَكْثَرُ مِنْ مَائَةِ سُؤَالٍ وَجَوَابٍ فِي العَقِيدَةِ وَالسِّيرَةِ وَالأَذْكَارِ، وَقَسَّمْتُهُ إِلَى ثَلَاثَةِ أَقْسَامٍ: العَقِيدَةُ، السِّيرَةُ، وَالأَذْكَارُ الشَّرْعِيَّةُ.",
+  "levels": [
+    {
+      "number": 1,
+      "title": "المُسْتَوَى الأَوَّل",
+      "sections": [
+        {
+          "name": "العَقِيدَة",
+          "icon": "📖",
+          "questions": [
+            {
+              "q": "لِمَاذَا خَلَقَنَا اللَّهُ؟",
+              "a": "خَلَقَنَا اللَّهُ لِعِبَادَتِهِ",
+              "evidence": "وَالدَّلِيلُ قَوْلُهُ تَعَالَى: ﴿وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ﴾ [الذاريات: 56]"
+            },
+            {
+              "q": "مَا أَوَّلُ وَاجِبٍ عَلَى العَبِيدِ؟",
+              "a": "تَوْحِيدُ اللَّهِ تَعَالَى",
+              "evidence": "وَالدَّلِيلُ حَدِيثُ ابْنِ عَبَّاسٍ رضي الله عنهما قَالَ: لَمَّا بَعَثَ النَّبِيُّ ﷺ مُعَاذَ بْنَ جَبَلٍ رضي الله عنه إِلَى أَهْلِ اليَمَنِ قَالَ لَهُ: «إِنَّكَ تَقْدَمُ عَلَى قَوْمٍ مِنْ أَهْلِ الكِتَابِ، فَلْيَكُنْ أَوَّلَ مَا تَدْعُوهُمْ إِلَى أَنْ يُوَحِّدُوا اللَّهَ تَعَالَى». رواه البخاري ومسلم"
+            },
+            {
+              "q": "مَا مَعْنَى لاَ إِلَهَ إِلاَّ اللَّهُ؟",
+              "a": "مَعْنَاهَا: لاَ مَعْبُودَ حَقٌّ إِلاَّ اللَّهُ",
+              "evidence": "وَالدَّلِيلُ قَوْلُهُ تَعَالَى: ﴿ذَٰلِكَ بِأَنَّ اللَّهَ هُوَ الْحَقُّ وَأَنَّ مَا يَدْعُونَ مِن دُونِهِ هُوَ الْبَاطِلُ﴾ [الحج: 62]"
+            },
+            {
+              "q": "مَا شُرُوطُ لاَ إِلَهَ إِلاَّ اللَّهُ؟",
+              "a": "شُرُوطُهَا ثَمَانِيَةٌ:\n1- العِلْمُ\n2- اليَقِينُ\n3- الإِخْلاَصُ\n4- الصِّدْقُ\n5- المَحَبَّةُ\n6- الانْقِيَادُ\n7- القَبُولُ\n8- الكُفْرُ بِالطَّاغُوتِ",
+              "evidence": "قال الناظم:\nعِلْمٌ يَقِينٌ وَإِخْلاَصٌ وَصِدْقُكَ مَعْ ... مَحَبَّةٍ وَانْقِيَادٍ وَالقَبُولُ لَهَا\nوَزِيدَ ثَامِنُهَا الكُفْرَانُ مِنْكَ بِمَا ... دُونَ الإِلَهِ مِنَ الأَوْثَانِ قَدْ أُلِهَا"
+            },
+            {
+              "q": "مَنْ رَبُّكَ؟",
+              "a": "رَبِّيَ اللَّهُ",
+              "evidence": "وَالدَّلِيلُ قَوْلُ اللَّهِ تَعَالَى: ﴿الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ﴾ [الفاتحة: 2]\nوَقَوْلُهُ تَعَالَى: ﴿قُلْ أَغَيْرَ اللَّهِ أَبْغِي رَبًّا وَهُوَ رَبُّ كُلِّ شَيْءٍ﴾ [الأنعام: 164]"
+            },
+            {
+              "q": "مَنْ نَبِيُّكَ؟",
+              "a": "نَبِيِّيَ مُحَمَّدٌ ﷺ",
+              "evidence": "وَالدَّلِيلُ قَوْلُهُ تَعَالَى: ﴿مَّا كَانَ مُحَمَّدٌ أَبَا أَحَدٍ مِّن رِّجَالِكُمْ وَلَٰكِن رَّسُولَ اللَّهِ وَخَاتَمَ النَّبِيِّينَ﴾ [الأحزاب: 40]"
+            },
+            {
+              "q": "مَا دِينُكَ؟",
+              "a": "دِينِيَ الإِسْلاَمُ",
+              "evidence": "وَالدَّلِيلُ قَوْلُهُ تَعَالَى: ﴿إِنَّ الدِّينَ عِندَ اللَّهِ الْإِسْلَامُ﴾ [آل عمران: 19]"
+            },
+            {
+              "q": "أَيْنَ اللَّهُ؟",
+              "a": "اللَّهُ في السَّمَاءِ على العَرْشِ اسْتَوَى",
+              "evidence": "وَالدَّلِيلُ قَوْلُهُ تَعَالَى: ﴿الرَّحْمَٰنُ عَلَى الْعَرْشِ اسْتَوَىٰ﴾ [طه: 5]\nوَقَوْلُهُ تَعَالَى: ﴿أَأَمِنتُم مَّن فِي السَّمَاءِ﴾ [الملك: 16]"
+            },
+            {
+              "q": "مَا هُوَ الإِسْلاَمُ؟",
+              "a": "هُوَ الاسْتِسْلامُ لِلَّهِ بِالتَّوْحِيدِ، وَالانْقِيادُ لَهُ بِالطَّاعَةِ، وَالبَرَاءَةُ مِنَ الشِّرْكِ وَأَهْلِهِ",
+              "evidence": "وَالدَّلِيلُ قَوْلُهُ تَعَالَى: ﴿فَإِلَٰهُكُمْ إِلَٰهٌ وَاحِدٌ فَلَهُ أَسْلِمُوا وَبَشِّرِ الْمُخْبِتِينَ﴾ [الحج: 34]"
+            },
+            {
+              "q": "كَمْ عَدَدُ أَرْكَانِ الإِسْلاَمِ؟",
+              "a": "خَمْسَةٌ هِيَ:\n• شَهَادَةُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ\n• وَإِقَامُ الصَّلاَةِ\n• وَإِيتَاءُ الزَّكَاةِ\n• وَصَوْمُ رَمَضَانَ\n• وَحَجُّ البَيْتِ لِمَنِ اسْتَطَاعَ إِلَيْهِ سَبِيلاً",
+              "evidence": "وَالدَّلِيلُ حَدِيثُ ابْنِ عُمَرَ رضي الله عنهما، قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: «بُنِيَ الإِسْلاَمُ عَلَى خَمْسٍ: شَهَادَةِ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامِ الصَّلاَةِ، وَإِيتَاءِ الزَّكَاةِ، وَصَوْمِ رَمَضَانَ، وَحَجِّ البَيْتِ» متفق عليه"
+            }
+          ]
+        },
+        {
+          "name": "السِّيرَة",
+          "icon": "🌙",
+          "questions": [
+            {
+              "q": "مَا اسْمُ نَبِيِّنَا ﷺ؟",
+              "a": "هُوَ مُحَمَّدُ بْنُ عَبْدِ اللَّهِ بْنِ عَبْدِ المُطَّلِبِ بْنِ هَاشِمٍ، وَهَاشِمٌ مِنْ قُرَيْشٍ، وَقُرَيْشٌ مِنَ العَرَبِ، وَالعَرَبُ مِنْ ذُرِّيَّةِ إِسْمَاعِيلَ بْنِ إِبْرَاهِيمَ عليهما السلام",
+              "evidence": ""
+            },
+            {
+              "q": "مَا كُنْيَةُ النَّبِيِّ ﷺ؟",
+              "a": "أَبُو القَاسِمِ",
+              "evidence": "وَالدَّلِيلُ حَدِيثُ أَنَسٍ رضي الله عنه: «دَعَا رَجُلٌ بِالبَقِيعِ يَا أَبَا القَاسِمِ فَالْتَفَتَ إِلَيْهِ النَّبِيُّ ﷺ، فَقَالَ: لَمْ أَعْنِكَ، قَالَ: سَمُّوا بِاسْمِي، وَلاَ تَكْتَنُوا بِكُنْيَتِي» رواه البخاري ومسلم"
+            },
+            {
+              "q": "اذْكُرْ سِتَّةَ أَسْمَاءٍ لِلنَّبِيِّ ﷺ",
+              "a": "مُحَمَّدٌ، وَأَحْمَدُ، وَالمُقَفِّي، وَالحَاشِرُ، وَنَبِيُّ الرَّحْمَةِ، وَنَبِيُّ التَّوْبَةِ",
+              "evidence": "وَالدَّلِيلُ حَدِيثُ أَبِي مُوسَى الأَشْعَرِيِّ رضي الله عنه قَالَ: «كَانَ رَسُولُ اللَّهِ ﷺ يُسَمِّي لَنَا نَفْسَهُ أَسْمَاءً، فَقَالَ: أَنَا مُحَمَّدٌ، وَأَحْمَدُ، وَالمُقَفِّي، وَالحَاشِرُ، وَنَبِيُّ التَّوْبَةِ، وَنَبِيُّ الرَّحْمَةِ» رواه مسلم. المُقَفِّي: مَعْنَاهُ العَاقِبُ"
+            },
+            {
+              "q": "إِلَى أَيِّ قَبِيلَةٍ يَنْتَمِي النَّبِيُّ ﷺ؟",
+              "a": "قُرَيْشٌ",
+              "evidence": "وَالدَّلِيلُ حَدِيثُ وَاثِلَةَ بْنِ الأَسْقَعِ رضي الله عنه قَالَ: سَمِعْتُ رَسُولَ اللَّهِ ﷺ يَقُولُ: «إِنَّ اللَّهَ اصْطَفَى كِنَانَةَ مِنْ وَلَدِ إِسْمَاعِيلَ، وَاصْطَفَى قُرَيْشًا مِنْ كِنَانَةَ، وَاصْطَفَى مِنْ قُرَيْشٍ بَنِي هَاشِمٍ، وَاصْطَفَانِي مِنْ بَنِي هَاشِمٍ» رواه مسلم"
+            },
+            {
+              "q": "مَنْ هِيَ أُمُّ النَّبِيِّ ﷺ؟",
+              "a": "هِيَ آمِنَةُ بِنْتُ وَهْبٍ",
+              "evidence": ""
+            }
+          ]
+        },
+        {
+          "name": "الأَذْكَار الشَّرْعِيَّة",
+          "icon": "🤲",
+          "questions": [
+            {
+              "q": "مَاذَا تَقُولُ إِذَا أَصْبَحْتَ أَوْ أَمْسَيْتَ؟",
+              "a": "إِذَا أَصْبَحَ: «اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ»\n\nوَإِذَا أَمْسَى: «اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ المَصِيرُ»",
+              "evidence": "عَنْ أَبِي هُرَيْرَةَ رضي الله عنه: أَنَّ النَّبِيَّ ﷺ كَانَ يُعَلِّمُ أَصْحَابَهُ. صححه الألباني"
+            },
+            {
+              "q": "مَاذَا تَفْعَلُ لِلْفِرَاشِ قَبْلَ أَنْ تَنَامَ فِيهِ وَبِمَ تَدْعُو؟",
+              "a": "أَنْفُضُ فِرَاشِي بِدَاخِلَةِ إِزَارِي، ثُمَّ أَقُولُ الدُّعَاءَ:\n«بِاسْمِكَ رَبِّ وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، إِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ»",
+              "evidence": "رواه البخاري ومسلم"
+            },
+            {
+              "q": "مَاذَا تَقُولُ إِذَا أَرَدْتَ أَنْ تَرْقُدَ؟",
+              "a": "أَضَعُ يَدِيَ اليُمْنَى تَحْتَ خَدِّي ثُمَّ أَقُولُ:\n«اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ»",
+              "evidence": "عَنْ حَفْصَةَ رضي الله عنها أَنَّ رَسُولَ اللَّهِ ﷺ كَانَ إِذَا أَرَادَ أَنْ يَرْقُدَ وَضَعَ يَدَهُ اليُمْنَى تَحْتَ خَدِّهِ ثُمَّ يَقُولُ ذَلِكَ. صححه الألباني"
+            },
+            {
+              "q": "مَاذَا تَفْعَلُ إِذَا أَوَيْتَ إِلَى فِرَاشِكَ؟",
+              "a": "أَقُومُ بِالنَّفْثِ فِي كَفَّيَّ بِالْمُعَوِّذَتَيْنِ وَالإِخْلاصِ، ثُمَّ أَمْسَحُ بِهِمَا مَا اسْتَطَعْتُ مِنْ جَسَدِي، أَبْدَأُ بِهِمَا عَلَى رَأْسِي وَوَجْهِي وَمَا أَقْبَلَ مِنْ جَسَدِي، أَفْعَلُ ذَلِكَ ثَلَاثَ مَرَّاتٍ.\nالنَّفْثُ: نَفْخٌ لَطِيفٌ بِلاَ رِيقٍ",
+              "evidence": "عَنْ عَائِشَةَ رضي الله عنها: أَنَّ النَّبِيَّ ﷺ كَانَ إِذَا أَوَى إِلَى فِرَاشِهِ كُلَّ لَيْلَةٍ جَمَعَ كَفَّيْهِ، ثُمَّ نَفَثَ فِيهِمَا، فَقَرَأَ فِيهِمَا الإخلاص والمعوذتين... رواه البخاري ومسلم"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "المُسْتَوَى الثَّانِي",
+      "sections": [
+        {
+          "name": "العَقِيدَة",
+          "icon": "📖",
+          "questions": [
+            {
+              "q": "مَا الإِيمَانُ؟",
+              "a": "قَوْلٌ بِاللِّسَانِ، وَاعْتِقَادٌ بِالقَلْبِ، وَعَمَلٌ بِالجَوَارِحِ، يَزِيدُ بِالطَّاعَةِ وَيَنْقُصُ بِالمَعْصِيَةِ",
+              "evidence": "وَالدَّلِيلُ حَدِيثُ أَبِي هُرَيْرَةَ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: «الإِيمَانُ بِضْعٌ وَسَبْعُونَ أَوْ بِضْعٌ وَسِتُّونَ شُعْبَةً، فَأَفْضَلُهَا قَوْلُ لاَ إِلَهَ إِلاَّ اللَّهُ، وَأَدْنَاهَا إِمَاطَةُ الأَذَى عَنِ الطَّرِيقِ، وَالحَيَاءُ شُعْبَةٌ مِنَ الإِيمَانِ» رواه البخاري"
+            },
+            {
+              "q": "كَمْ عَدَدُ أَرْكَانِ الإِيمَانِ؟",
+              "a": "عَدَدُهَا سِتَّةٌ:\n• الإِيمَانُ بِاللَّهِ\n• وَمَلائِكَتِهِ\n• وَكُتُبِهِ\n• وَرُسُلِهِ\n• وَاليَوْمِ الآخِرِ\n• وَالقَدَرِ خَيْرِهِ وَشَرِّهِ",
+              "evidence": "وَالدَّلِيلُ حَدِيثُ عُمَرَ بْنِ الخَطَّابِ رضي الله عنه وَفِيهِ: «أَنْ تُؤْمِنَ بِاللَّهِ وَمَلائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَاليَوْمِ الآخِرِ، وَتُؤْمِنَ بِالقَدَرِ خَيْرِهِ وَشَرِّهِ» رواه مسلم"
+            },
+            {
+              "q": "هَلِ الإِيمَانُ يَزِيدُ وَيَنْقُصُ؟",
+              "a": "نَعَمْ يَزِيدُ بِالطَّاعَةِ وَيَنْقُصُ بِالْمَعْصِيَةِ",
+              "evidence": "الدَّلِيلُ على زِيَادَتِهِ قَوْلُهُ تَعَالَى: ﴿إِنَّمَا الْمُؤْمِنُونَ الَّذِينَ إِذَا ذُكِرَ اللَّهُ وَجِلَتْ قُلُوبُهُمْ وَإِذَا تُلِيَتْ عَلَيْهِمْ آيَاتُهُ زَادَتْهُمْ إِيمَانًا﴾ [الأنفال: 2]\n\nوالدَّلِيلُ على نَقْصِهِ حَدِيثُ أَبِي سَعِيدٍ الخُدْرِيِّ رضي الله عنه: «مَنْ رَأَى مِنْكُمْ مُنْكَرًا فَلْيُغَيِّرْهُ بِيَدِهِ، فَإِنْ لَمْ يَسْتَطِعْ فَبِلِسَانِهِ، فَإِنْ لَمْ يَسْتَطِعْ فَبِقَلْبِهِ وَذَلِكَ أَضْعَفُ الإِيمَانِ» رواه مسلم"
+            },
+            {
+              "q": "مَا أَعْظَمُ حَسَنَةٍ؟",
+              "a": "تَوْحِيدُ اللَّهِ تَعَالَى",
+              "evidence": "وَالدَّلِيلُ قَوْلُهُ تَعَالَى: ﴿الَّذِينَ آمَنُوا وَلَمْ يَلْبِسُوا إِيمَانَهُم بِظُلْمٍ أُولَٰئِكَ لَهُمُ الْأَمْنُ وَهُم مُّهْتَدُونَ﴾ [الأنعام: 82]\n\nوحَدِيثُ جَابِرِ بْنِ عَبْدِ اللَّهِ رضي الله عنهما: سَمِعْتُ رَسُولَ اللَّهِ ﷺ يَقُولُ: «مَنْ لَقِيَ اللَّهَ لاَ يُشْرِكُ بِهِ شَيْئًا دَخَلَ الجَنَّةَ، وَمَنْ لَقِيَهُ يُشْرِكُ بِهِ دَخَلَ النَّارَ» رواه مسلم"
+            },
+            {
+              "q": "مَا التَّوْحِيدُ؟",
+              "a": "هُوَ صَرْفُ جَمِيعِ أَنْوَاعِ العِبَادَةِ لِلَّهِ وَحْدَهُ لاَ شَرِيكَ لَهُ.\nوَيُعَرَّفُ التَّوْحِيدُ أَيْضًا بِـ: إِفْرَادِ اللَّهِ فِي رُبُوبِيَّتِهِ وَأُلُوهِيَّتِهِ وَأَسْمَائِهِ وَصِفَاتِهِ",
+              "evidence": ""
+            },
+            {
+              "q": "كَمْ أَقْسَامُ تَوْحِيدِ اللَّهِ؟",
+              "a": "ثَلاَثَةُ أَقْسَامٍ هِيَ:\n• تَوْحِيدُ الأُلُوهِيَّةِ\n• تَوْحِيدُ الرُّبُوبِيَّةِ\n• تَوْحِيدُ الأَسْمَاءِ وَالصِّفَاتِ",
+              "evidence": "وَالدَّلِيلُ قَوْلُهُ تَعَالَى: ﴿رَبُّ السَّمَاوَاتِ وَالْأَرْضِ وَمَا بَيْنَهُمَا فَاعْبُدْهُ وَاصْطَبِرْ لِعِبَادَتِهِ هَلْ تَعْلَمُ لَهُ سَمِيًّا﴾"
+            },
+            {
+              "q": "مَا تَوْحِيدُ الرُّبُوبِيَّةِ؟",
+              "a": "هُوَ الإِقْرَارُ بِأَنَّ اللَّهَ تعالى وَحْدَهُ هُوَ الخَالِقُ الرَّازِقُ المَالِكُ المُدَبِّرُ لِجَمِيعِ المَخْلُوقَاتِ",
+              "evidence": "وَالدَّلِيلُ قَوْلُهُ تَعَالَى: ﴿ذَٰلِكُمُ اللَّهُ رَبُّكُمْ لَا إِلَٰهَ إِلَّا هُوَ خَالِقُ كُلِّ شَيْءٍ فَاعْبُدُوهُ﴾ [الأنعام: 102]"
+            },
+            {
+              "q": "مَا تَوْحِيدُ الأُلُوهِيَّةِ؟",
+              "a": "هُوَ صَرْفُ جَمِيعِ أَنْوَاعِ العِبَادَةِ لِلَّهِ ﷻ وَحْدَهُ لاَ شَرِيكَ لَهُ، مِثْلُ: أَلاَّ نَسْجُدَ لِغَيْرِ اللَّهِ تعالى وَلاَ نَدْعُوَ غَيْرَ اللَّهِ ﷻ",
+              "evidence": "وَالدَّلِيلُ قَوْلُهُ تَعَالَى: ﴿وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ﴾"
+            },
+            {
+              "q": "مَا تَوْحِيدُ الأَسْمَاءِ وَالصِّفَاتِ؟",
+              "a": "هُوَ: إِثْبَاتُ أَسْمَاءِ اللَّهِ ﷻ وَصِفَاتِهِ المَذْكُورَةِ فِي القُرْآنِ الكَرِيمِ وَالسُّنَّةِ النَّبَوِيَّةِ كَمَا يَلِيقُ بِاللَّهِ ﷻ، وَنَفْيُ مَا نَفَاهُ اللَّهُ تعالى عَنْ نَفْسِهِ أَوْ نَفَاهُ عَنْهُ رَسُولُهُ ﷺ",
+              "evidence": "وَالدَّلِيلُ قَوْلُهُ تَعَالَى: ﴿لَيْسَ كَمِثْلِهِ شَيْءٌ وَهُوَ السَّمِيعُ الْبَصِيرُ﴾ [الشورى: 11]"
+            },
+            {
+              "q": "مَا العِبَادَةُ؟",
+              "a": "العِبَادَةُ: اسْمٌ جَامِعٌ لِكُلِّ مَا يُحِبُّهُ اللَّهُ ﷻ وَيَرْضَاهُ مِنَ الأَقْوَالِ وَالأَعْمَالِ الظَّاهِرَةِ وَالبَاطِنَةِ",
+              "evidence": "وَالدَّلِيلُ قَوْلُهُ تَعَالَى: ﴿وَمَا أُمِرُوا إِلَّا لِيَعْبُدُوا اللَّهَ مُخْلِصِينَ لَهُ الدِّينَ حُنَفَاءَ﴾ [البينة: 5]"
+            }
+          ]
+        },
+        {
+          "name": "السِّيرَة",
+          "icon": "🌙",
+          "questions": [
+            {
+              "q": "مَتَى وُلِدَ النَّبِيُّ ﷺ وَأَيْنَ وُلِدَ؟",
+              "a": "وُلِدَ ﷺ عَامَ الفِيلِ بِمَكَّةَ المُكَرَّمَةِ",
+              "evidence": "وَالدَّلِيلُ حَدِيثُ ابْنِ عَبَّاسٍ رضي الله عنهما قَالَ: «وُلِدَ رَسُولُ اللَّهِ ﷺ يَوْمَ الفِيلِ، يَعْنِي عَامَ الفِيلِ» صححه الألباني"
+            },
+            {
+              "q": "لِمَاذَا سُمِّيَ عَامُ الفِيلِ بِهَذَا الاسْمِ؟",
+              "a": "لِأَنَّ أَبْرَهَةَ الحَبَشِيَّ حَاوَلَ هَدْمَ الكَعْبَةِ بِجَيْشٍ مَعَهُ فِيلٌ فِي ذَلِكَ العَامِ",
+              "evidence": ""
+            },
+            {
+              "q": "هَلِ اسْتَطَاعَ هَدْمَ الكَعْبَةِ؟",
+              "a": "لاَ؛ بَلْ أَهْلَكَهُ اللَّهُ ﷻ بِالطَّيْرِ تَرْمِيهِمْ بِحِجَارَةٍ مِنْ طِينٍ",
+              "evidence": "وَالدَّلِيلُ قَوْلُهُ تَعَالَى: ﴿أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ ۝ أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ ۝ وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ ۝ تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ﴾"
+            },
+            {
+              "q": "مَنِ الَّذِي كَفَلَ النَّبِيَّ ﷺ؟",
+              "a": "كَفَلَهُ جَدُّهُ عَبْدُ المُطَّلِبِ، وَبَعْدَ وَفَاةِ جَدِّهِ كَفَلَهُ عَمُّهُ أَبُو طَالِبٍ",
+              "evidence": ""
+            },
+            {
+              "q": "مَا كَانَ خُلُقُ النَّبِيِّ ﷺ؟",
+              "a": "كَانَ خُلُقُهُ القُرْآنَ",
+              "evidence": "وَالدَّلِيلُ حَدِيثُ سَعْدِ بْنِ هِشَامٍ بْنِ عَامِرٍ رضي الله عنه قَالَ: «قُلْتُ: يَا أُمَّ المُؤْمِنِينَ، أَنْبِئِينِي عَنْ خُلُقِ رَسُولِ اللَّهِ ﷺ. قَالَتْ: أَلَسْتَ تَقْرَأُ القُرْآنَ؟ قُلْتُ: بَلَى، قَالَتْ: فَإِنَّ خُلُقَ نَبِيِّ اللَّهِ ﷺ كَانَ القُرْآنَ» رواه مسلم"
+            },
+            {
+              "q": "أَيْنَ كَانَ النَّبِيُّ ﷺ يَتَعَبَّدُ فِي بَدْءِ أَمْرِهِ؟",
+              "a": "فِي غَارِ حِرَاءٍ",
+              "evidence": "وَالدَّلِيلُ حَدِيثُ عَائِشَةَ رضي الله عنها: «أَنَّ النَّبِيَّ ﷺ كَانَ يَخْلُو بِغَارِ حِرَاءٍ - أَي يَتَعَبَّدُ فِيهِ - فَيَتَحَنَّثُ فِيهِ اللَّيَالِيَ ذَوَاتِ العَدَدِ» رواه البخاري ومسلم"
+            },
+            {
+              "q": "مَتَى نَزَلَ عَلَيْهِ الوَحْيُ ﷺ؟",
+              "a": "حِينَ بَلَغَ الأَرْبَعِينَ سَنَةً",
+              "evidence": "وَالدَّلِيلُ حَدِيثُ أَنَسِ بْنِ مَالِكٍ رضي الله عنه قَالَ: «بَعَثَهُ اللَّهُ عَلَى رَأْسِ أَرْبَعِينَ سَنَةً» رواه مسلم"
+            }
+          ]
+        },
+        {
+          "name": "الأَذْكَار الشَّرْعِيَّة",
+          "icon": "🤲",
+          "questions": [
+            {
+              "q": "آيَةٌ عَظِيمَةٌ نَقْرَؤُهَا قَبْلَ النَّوْمِ، مَا هِيَ؟",
+              "a": "هِيَ آيَةُ الكُرْسِيِّ:\n﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾",
+              "evidence": "عَنْ أَبِي هُرَيْرَةَ رضي الله عنه: قَالَ النَّبِيُّ ﷺ: «إِذَا أَوَيْتَ إِلَى فِرَاشِكَ فَاقْرَأْ آيَةَ الكُرْسِيِّ، لَنْ يَزَالَ عَلَيْكَ مِنَ اللَّهِ حَافِظٌ» رواه البخاري"
+            },
+            {
+              "q": "آيَتَانِ مِنْ آخِرِ سُورَةٍ نَقْرَؤُهُمَا عِنْدَ النَّوْمِ، مَا هُمَا؟",
+              "a": "آخِرُ آيَتَيْنِ مِنْ سُورَةِ البَقَرَةِ",
+              "evidence": "عَنْ أَبِي مَسْعُودٍ رضي الله عنه قَالَ: قَالَ النَّبِيُّ ﷺ: «مَنْ قَرَأَ بِالآيَتَيْنِ مِنْ آخِرِ سُورَةِ البَقَرَةِ فِي لَيْلَةٍ كَفَتَاهُ» رواه البخاري. كَفَتَاهُ: أَيْ مِنَ الآفَاتِ فِي لَيْلَتِهِ"
+            },
+            {
+              "q": "سُورَةٌ نَقْرَؤُهَا قَبْلَ النَّوْمِ بَرَاءَةٌ مِنَ الشِّرْكِ، مَا هِيَ؟",
+              "a": "سُورَةُ الكَافِرُونَ",
+              "evidence": "عَنْ نَوْفَلٍ الأَشْجَعِيِّ رضي الله عنه قَالَ: قَالَ لِي رَسُولُ اللَّهِ ﷺ: «اقْرَأْ ﴿قُلْ يَا أَيُّهَا الْكَافِرُونَ﴾ ثُمَّ نَمْ عَلَى خَاتِمَتِهَا؛ فَإِنَّهَا بَرَاءَةٌ مِنَ الشِّرْكِ» صححه الألباني"
+            },
+            {
+              "q": "ذِكْرٌ يُقَالُ قَبْلَ النَّوْمِ قَالَ عَنْهُ النَّبِيُّ ﷺ خَيْرٌ مِنْ خَادِمٍ؟",
+              "a": "التَّسْبِيحُ ثَلاَثًا وَثَلاَثِينَ مَرَّةً\nوَالتَّحْمِيدُ ثَلاَثًا وَثَلاَثِينَ\nوَالتَّكْبِيرُ أَرْبَعًا وَثَلاَثِينَ",
+              "evidence": "قَالَ النَّبِيُّ ﷺ لفاطمة رضي الله عنها: «أَلاَ أُخْبِرُكِ مَا هُوَ خَيْرٌ لَكِ مِنْهُ؟ تُسَبِّحِينَ اللَّهَ عِنْدَ مَنَامِكِ ثَلاَثًا وَثَلاَثِينَ، وَتَحْمَدِينَ اللَّهَ ثَلاَثًا وَثَلاَثِينَ، وَتُكَبِّرِينَ اللَّهَ أَرْبَعًا وَثَلاَثِينَ» رواه البخاري"
+            },
+            {
+              "q": "مَاذَا تَقُولُ عِنْدَ دُخُولِ الخَلاءِ؟",
+              "a": "أَقُولُ: «بِسْمِ اللَّهِ»\nثُمَّ أَقُولُ: «اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الخُبُثِ وَالخَبَائِثِ»\nوَإِذَا خَرَجْتُ أَقُولُ: «غُفْرَانَكَ»",
+              "evidence": "قَالَ النَّبِيُّ ﷺ: «سَتْرُ مَا بَيْنَ أَعْيُنِ الجِنِّ وَعَوْرَاتِ بَنِي آدَمَ إِذَا دَخَلَ أَحَدُهُمُ الخَلاءَ أَنْ يَقُولَ: بِسْمِ اللَّهِ» صححه الألباني، رواه البخاري"
+            },
+            {
+              "q": "مَاذَا تَقُولُ إِذَا أَرَدْتَ أَنْ تَأْكُلَ أَوْ تَشْرَبَ؟",
+              "a": "أَقُولُ: «بِسْمِ اللَّهِ»",
+              "evidence": "قَالَ النَّبِيُّ ﷺ: «إِذَا أَكَلَ أَحَدُكُمْ طَعَامًا، فَلْيَقُلْ: بِسْمِ اللَّهِ، فَإِنْ نَسِيَ فِي أَوَّلِهِ، فَلْيَقُلْ: بِسْمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ» صححه الألباني"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "المُسْتَوَى الثَّالِث",
+      "sections": [
+        {
+          "name": "العَقِيدَة",
+          "icon": "📖",
+          "questions": [
+            {
+              "q": "مَا القُرْآنُ؟",
+              "a": "القُرْآنُ هُوَ كَلاَمُ اللَّهِ غَيْرُ مَخْلُوقٍ",
+              "evidence": "وَالدَّلِيلُ قَوْلُهُ تَعَالَى: ﴿وَإِنْ أَحَدٌ مِّنَ الْمُشْرِكِينَ اسْتَجَارَكَ فَأَجِرْهُ حَتَّىٰ يَسْمَعَ كَلَامَ اللَّهِ﴾"
+            },
+            {
+              "q": "مَا أَعْظَمُ سَيِّئَةٍ؟",
+              "a": "الشِّرْكُ بِاللَّهِ تَعَالَى",
+              "evidence": "وَالدَّلِيلُ قَوْلُهُ تَعَالَى: ﴿إِنَّ اللَّهَ لَا يَغْفِرُ أَن يُشْرَكَ بِهِ وَيَغْفِرُ مَا دُونَ ذَٰلِكَ لِمَن يَشَاءُ﴾ [النساء: 48]\n\nوَعَنْ عَبْدِ اللَّهِ بْنِ مَسْعُودٍ رضي الله عنه قَالَ: سَأَلْتُ النَّبِيَّ ﷺ: أَيُّ الذَّنْبِ أَعْظَمُ عِنْدَ اللَّهِ؟ قَالَ: «أَنْ تَجْعَلَ لِلَّهِ نِدًّا وَهُوَ خَلَقَكَ» رواه البخاري ومسلم"
+            },
+            {
+              "q": "مَا الشِّرْكُ؟",
+              "a": "الشِّرْكُ هُوَ: تَشْرِيكُ غَيْرِ اللَّهِ مَعَ اللَّهِ تعالى فِي العِبَادَةِ",
+              "evidence": "عَنْ أَبِي هُرَيْرَةَ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: قَالَ اللَّهُ ﷻ: «أَنَا أَغْنَى الشُّرَكَاءِ عَنِ الشِّرْكِ، مَنْ عَمِلَ عَمَلاً أَشْرَكَ فِيهِ مَعِي غَيْرِي، تَرَكْتُهُ وَشِرْكَهُ» رواه مسلم"
+            },
+            {
+              "q": "هَلْ يَنْفَعُ العَمَلُ مَعَ الشِّرْكِ؟",
+              "a": "لاَ يَنْفَعُ؛ لِأَنَّ الشِّرْكَ يُحْبِطُ العَمَلَ",
+              "evidence": "وَالدَّلِيلُ قَوْلُهُ تَعَالَى: ﴿وَلَوْ أَشْرَكُوا لَحَبِطَ عَنْهُم مَّا كَانُوا يَعْمَلُونَ﴾ [الأنعام: 88]"
+            },
+            {
+              "q": "مَا الَّذِي دَعَتْ إِلَيْهِ جَمِيعُ الرُّسُلِ؟",
+              "a": "عِبَادَةُ اللَّهِ ﷻ وَحْدَهُ، وَالكُفْرُ بِالطَّاغُوتِ",
+              "evidence": "وَالدَّلِيلُ قَوْلُهُ تَعَالَى: ﴿وَلَقَدْ بَعَثْنَا فِي كُلِّ أُمَّةٍ رَّسُولًا أَنِ اعْبُدُوا اللَّهَ وَاجْتَنِبُوا الطَّاغُوتَ﴾"
+            },
+            {
+              "q": "مَا الكُفْرُ؟",
+              "a": "هُوَ: مَا يُضَادُّ الإِيمَانَ مِنِ اعْتِقَادٍ أَوْ قَوْلٍ أَوْ فِعْلٍ",
+              "evidence": "قَالَ اللَّهُ تَعَالَى: ﴿وَمَن لَّمْ يَحْكُم بِمَا أَنزَلَ اللَّهُ فَأُولَٰئِكَ هُمُ الْكَافِرُونَ﴾ [المائدة: 44]"
+            },
+            {
+              "q": "مَا حُكْمُ دُعَاءِ الأَمْوَاتِ وَالاسْتِغَاثَةِ بِهِمْ؟",
+              "a": "شِرْكٌ أَكْبَرُ مُخْرِجٌ مِنَ المِلَّةِ",
+              "evidence": "وَالدَّلِيلُ قَوْلُهُ تَعَالَى: ﴿وَمَنْ أَضَلُّ مِمَّن يَدْعُو مِن دُونِ اللَّهِ مَن لَّا يَسْتَجِيبُ لَهُ إِلَىٰ يَوْمِ الْقِيَامَةِ﴾ [الأحقاف: 5]\n\nعن ابن مسعود رضي الله عنه أَنَّ رَسُولَ اللَّهِ ﷺ قَالَ: «مَنْ مَاتَ وَهُوَ يَدْعُو مِنْ دُونِ اللَّهِ نِدًّا دَخَلَ النَّارَ» رواه البخاري"
+            },
+            {
+              "q": "مَا تَعْرِيفُ البِدْعَةِ؟",
+              "a": "هِيَ: التَّعَبُّدُ لِلَّهِ ﷻ، بِمَا لَمْ يَشْرَعْهُ اللَّهُ ﷻ، وَلاَ رَسُولُهُ ﷺ",
+              "evidence": "قَالَ رَسُولُ اللَّهِ ﷺ: «مَنْ أَحْدَثَ فِي أَمْرِنَا هَذَا مَا لَيْسَ فِيهِ فَهُوَ رَدٌّ» متفق عليه"
+            },
+            {
+              "q": "مَا حُكْمُ البِدْعَةِ مَعَ أَمْثِلَةٍ عَلَيْهَا؟",
+              "a": "البِدْعَةُ مُحَرَّمَةٌ وَضَلاَلٌ مُبِينٌ وَكَبِيرَةٌ عَظِيمَةٌ\n\nأَمْثِلَةُ البِدْعَةِ:\n• بِدْعَةُ التَّلَفُّظِ بِالنِّيَّةِ لِلصَّلاَةِ أَوِ الوُضُوءِ\n• بِدْعَةُ الذِّكْرِ الجَمَاعِيِّ بَعْدَ الصَّلاَةِ\n• بِدْعَةُ الاحْتِفَالِ بِمَوْلِدِ النَّبِيِّ ﷺ وَهِجْرَتِهِ\n• بِدْعَةُ الاحْتِفَالِ بِلَيْلَةِ الإِسْرَاءِ وَالمِعْرَاجِ",
+              "evidence": "قَالَ ﷺ: «مَنْ أَحْدَثَ فِي أَمْرِنَا هَذَا مَا لَيْسَ فِيهِ فَهُوَ رَدٌّ» متفق عليه. مَعْنَى رَدٌّ: مَرْدُودَةٌ عَلَى صَاحِبِهَا"
+            },
+            {
+              "q": "مَا خُطُورَةُ البِدْعَةِ؟",
+              "a": "خُطُورَةُ البِدْعَةِ:\n• أَنَّ عَمَلَ المُبْتَدِعِ مَرْدُودٌ عَلَيْهِ، لاَ يَقْبَلُهُ اللَّهُ ﷻ، وَلَوْ كَانَ صَاحِبُهُ حَسَنَ النِّيَّةِ\n• أَنَّ البِدْعَةَ تَهْدِمُ السُّنَنَ الصَّحِيحَةَ وَتُقَلِّلُ مِنِ انْتِشَارِهَا\n• أَنَّ المُبْتَدِعَ يُحْجَبُ عَنْ حَوْضِ النَّبِيِّ ﷺ",
+              "evidence": ""
+            }
+          ]
+        },
+        {
+          "name": "السِّيرَة",
+          "icon": "🌙",
+          "questions": [
+            {
+              "q": "مَاذَا كَانَ كُفَّارُ قُرَيْشٍ يَدْعُونَ النَّبِيَّ ﷺ قَبْلَ البِعْثَةِ؟",
+              "a": "الصَّادِقُ الأَمِينُ",
+              "evidence": "وَالدَّلِيلُ حَدِيثُ أُمِّ سَلَمَةَ رضي الله عنها فِي قِصَّةِ الهِجْرَةِ إِلَى الحَبَشَةِ وَسُؤَالِ النَّجَاشِيِّ لِجَعْفَرِ بْنِ أَبِي طَالِبٍ رضي الله عنه وَفِيهِ: «حَتَّى بَعَثَ اللَّهُ إِلَيْنَا رَسُولاً مِنَّا نَعْرِفُ نَسَبَهُ، وَصِدْقَهُ، وَأَمَانَتَهُ، وَعَفَافَهُ» صححه الألباني"
+            },
+            {
+              "q": "مَنِ الَّذِي آمَنَ بِالنَّبِيِّ ﷺ وَقَالَ لَهُ: إِنَّهُ لَمْ يَأْتِ أَحَدٌ بِمِثْلِ مَا جِئْتَ بِهِ إِلاَّ عُودِيَ؟",
+              "a": "وَرَقَةُ بْنُ نَوْفَلٍ رضي الله عنه",
+              "evidence": "وَالدَّلِيلُ حَدِيثُ عَائِشَةَ رضي الله عنها قَالَتْ: «فَرَجَعَ النَّبِيُّ ﷺ إِلَى خَدِيجَةَ يَرْجُفُ فُؤَادُهُ، فَانْطَلَقَتْ بِهِ إِلَى وَرَقَةَ بْنِ نَوْفَلٍ، وَكَانَ رَجُلاً تَنَصَّرَ، يَقْرَأُ الإِنْجِيلَ بِالعَرَبِيَّةِ، فَقَالَ وَرَقَةُ: مَاذَا تَرَى؟ فَأَخْبَرَهُ، فَقَالَ وَرَقَةُ: هَذَا النَّامُوسُ الَّذِي أَنْزَلَ اللَّهُ عَلَى مُوسَى، وَإِنْ أَدْرَكَنِي يَوْمُكَ أَنْصُرْكَ نَصْرًا مُؤَزَّرًا»"
+            },
+            {
+              "q": "مَاذَا كَانَ نَقْشُ خَاتَمِ النَّبِيِّ ﷺ؟",
+              "a": "الخَاتَمُ مِنْ فِضَّةٍ، وَنَقْشُهُ ثَلاَثَةُ أَسْطُرٍ:\n(مُحَمَّدٌ) سَطْرٌ، وَ(رَسُولُ) سَطْرٌ، وَ(اللَّهِ) سَطْرٌ",
+              "evidence": "رواه البخاري"
+            },
+            {
+              "q": "اذْكُرْ أَسْمَاءَ زَوْجَاتِ النَّبِيِّ ﷺ",
+              "a": "زَوْجَاتُ النَّبِيِّ ﷺ هُنَّ:\n1. خَدِيجَةُ بِنْتُ خُوَيْلِدٍ رضي الله عنها\n2. سَوْدَةُ بِنْتُ زَمْعَةَ رضي الله عنها\n3. عَائِشَةُ بِنْتُ الصِّدِّيقِ رضي الله عنها\n4. حَفْصَةُ بِنْتُ عُمَرَ رضي الله عنها\n5. زَيْنَبُ بِنْتُ خُزَيْمَةَ رضي الله عنها (ماتت في حياته ﷺ)\n6. هِنْدُ بِنْتُ أَبِي أُمَيَّةَ (أم سلمة) رضي الله عنها\n7. زَيْنَبُ بِنْتُ جَحْشٍ رضي الله عنها\n8. جُوَيْرِيَةُ بِنْتُ الحَارِثِ رضي الله عنها\n9. رَمْلَةُ بِنْتُ أَبِي سُفْيَانَ (أم حبيبة) رضي الله عنها\n10. صَفِيَّةُ بِنْتُ حُيَيٍّ رضي الله عنها\n11. مَيْمُونَةُ بِنْتُ الحَارِثِ رضي الله عنها",
+              "evidence": ""
+            },
+            {
+              "q": "كَمْ عَدَدُ أَوْلاَدِ النَّبِيِّ ﷺ وَمَنْ هُمْ؟",
+              "a": "أَوْلاَدُهُ ﷺ عَلَى الصَّحِيحِ سَبْعَةٌ: ثَلاَثُ ذُكُورٍ وَأَرْبَعَةُ إِنَاثٍ\n\nالذُّكُورُ:\n1. القَاسِمُ\n2. عَبْدُ اللَّهِ\n3. إِبْرَاهِيمُ\n\nالإِنَاثُ:\n1. زَيْنَبُ\n2. رُقَيَّةُ\n3. أُمُّ كُلْثُومٍ\n4. فَاطِمَةُ\n\nوَكُلُّ أَوْلاَدِهِ ﷺ مَاتَ فِي حَيَاتِهِ مَا عَدَا فَاطِمَةَ فَإِنَّهَا قُبِضَتْ بَعْدَهُ رضي الله عنها.\n\nكُلُّهُمْ مِنْ زَوْجَتِهِ خَدِيجَةَ رضي الله عنها عَدَا إِبْرَاهِيمَ فَهُوَ مِنْ مَارِيَةَ القِبْطِيَّةِ",
+              "evidence": ""
+            }
+          ]
+        },
+        {
+          "name": "الأَذْكَار الشَّرْعِيَّة",
+          "icon": "🤲",
+          "questions": [
+            {
+              "q": "مَاذَا تَقُولُ إِذَا فَرَغْتَ مِنَ الأَكْلِ أَوِ الشُّرْبِ؟",
+              "a": "أَقُولُ: «الحَمْدُ لِلَّهِ»",
+              "evidence": "قَالَ النَّبِيُّ ﷺ: «مَنْ أَكَلَ طَعَامًا فَقَالَ: الحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا، وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّةٍ، غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ» صححه الألباني"
+            },
+            {
+              "q": "مَاذَا تَقُولُ عِنْدَ الخُرُوجِ مِنَ المَنْزِلِ؟",
+              "a": "أَقُولُ: «بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ، لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ»\nفَيُقَالُ حِينَئِذٍ: «كُفِيتَ وَوُقِيتَ» وَيَتَنَحَّى عَنْهُ الشَّيْطَانُ",
+              "evidence": "حسنه الألباني"
+            },
+            {
+              "q": "مَاذَا نَقُولُ عِنْدَ زِيَارَةِ المَرِيضِ؟",
+              "a": "«لاَ بَأْسَ، طَهُورٌ إِنْ شَاءَ اللَّهُ»",
+              "evidence": "عَنِ ابْنِ عَبَّاسٍ رضي الله عنهما: أَنَّ النَّبِيَّ ﷺ كَانَ إِذَا دَخَلَ عَلَى مَنْ يَعُودُهُ قَالَ ذَلِكَ. رواه البخاري"
+            },
+            {
+              "q": "مَا سَيِّدُ الاسْتِغْفَارِ؟",
+              "a": "«اللَّهُمَّ أَنْتَ رَبِّي، لاَ إِلَهَ إِلاَّ أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ»\n\nمَنْ قَالَهَا مِنَ النَّهَارِ مُوقِنًا بِهَا، فَمَاتَ مِنْ يَوْمِهِ قَبْلَ أَنْ يُمْسِيَ، فَهُوَ مِنْ أَهْلِ الجَنَّةِ",
+              "evidence": "عَنْ شَدَّادِ بْنِ أَوْسٍ رضي الله عنه عَنِ النَّبِيِّ ﷺ. رواه البخاري"
+            },
+            {
+              "q": "مَاذَا تَقُولُ إِذَا رَأَيْتَ مَا يُعْجِبُكَ؟",
+              "a": "أَقُولُ: «بَارَكَ اللَّهُ فِيهِ» «اللَّهُمَّ بَارِكْ فِيهِ»",
+              "evidence": "قَوْلُ رَسُولِ اللَّهِ ﷺ: «إِذَا رَأَى أَحَدُكُمْ مِنْ أَخِيهِ، أَوْ مِنْ نَفْسِهِ، أَوْ مِنْ مَالِهِ، مَا يُعْجِبُهُ فَلْيَدْعُ لَهُ بِالبَرَكَةِ فَإِنَّ العَيْنَ حَقٌّ» صححه الألباني"
+            },
+            {
+              "q": "مَاذَا تَقُولُ إِذَا لَبِسْتَ ثَوْبًا جَدِيدًا؟",
+              "a": "«اللَّهُمَّ لَكَ الحَمْدُ أَنْتَ كَسَوْتَنِيهِ، أَسْأَلُكَ مِنْ خَيْرِهِ وَخَيْرِ مَا صُنِعَ لَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّهِ وَشَرِّ مَا صُنِعَ لَهُ»",
+              "evidence": "عَنْ أَبِي سَعِيدٍ الخُدْرِيِّ رضي الله عنه قَالَ: كَانَ رَسُولُ اللَّهِ ﷺ إِذَا اسْتَجَدَّ ثَوْبًا سَمَّاهُ بِاسْمِهِ إِمَّا قَمِيصًا، أَوْ عِمَامَةً ثُمَّ يَقُولُ ذَلِكَ. صححه الألباني"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "المُسْتَوَى الرَّابِع",
+      "sections": [
+        {
+          "name": "العَقِيدَة",
+          "icon": "📖",
+          "questions": [
+            {
+              "q": "مَا الدِّينُ الَّذِي لاَ يَقْبَلُ اللَّهُ غَيْرَهُ؟",
+              "a": "هُوَ الإِسْلاَمُ",
+              "evidence": "والدَّلِيلُ قَوْلُهُ تَعَالَى: ﴿وَمَن يَبْتَغِ غَيْرَ الْإِسْلَامِ دِينًا فَلَن يُقْبَلَ مِنْهُ وَهُوَ فِي الْآخِرَةِ مِنَ الْخَاسِرِينَ﴾ [آل عمران: 85]"
+            },
+            {
+              "q": "مَا شُرُوطُ لاَ إِلَهَ إِلاَّ اللَّهُ بِالأَدِلَّةِ؟",
+              "a": "العِلْمُ، اليَقِينُ، الإِخْلاَصُ، الصِّدْقُ، المَحَبَّةُ، الانْقِيَادُ، القَبُولُ، الكُفْرُ بِالطَّاغُوتِ",
+              "evidence": "قَالَ النَّاظِمُ:\nعِلْمٌ يَقِينٌ وَإِخْلاَصٌ وَصِدْقُكَ مَعْ ... مَحَبَّةٍ وَانْقِيَادٍ وَالقَبُولُ لَهَا\nوَزِيدَ ثَامِنُهَا الكُفْرَانُ مِنْكَ بِمَا ... دُونَ الإِلَهِ مِنَ الأَوْثَانِ قَدْ أُلِهَا\n\nالأدلة:\n﴿فَاعْلَمْ أَنَّهُ لَا إِلَٰهَ إِلَّا اللَّهُ﴾ [محمد: 19]\n﴿وَلَا يَمْلِكُ الَّذِينَ يَدْعُونَ مِن دُونِهِ الشَّفَاعَةَ إِلَّا مَن شَهِدَ بِالْحَقِّ وَهُمْ يَعْلَمُونَ﴾ [الزخرف: 86]\n﴿أَحَسِبَ النَّاسُ أَن يُتْرَكُوا أَن يَقُولُوا آمَنَّا وَهُمْ لَا يُفْتَنُونَ﴾ [العنكبوت: 2-3]\n﴿وَمَن يُسْلِمْ وَجْهَهُ إِلَى اللَّهِ وَهُوَ مُحْسِنٌ﴾ [لقمان: 22]"
+            },
+            {
+              "q": "مَا شُرُوطُ قَبُولِ العِبَادَةِ؟",
+              "a": "1- الإِخْلاَصُ لِلَّهِ تَعَالَى\n2- المُتَابَعَةُ لِرَسُولِ اللَّهِ ﷺ",
+              "evidence": "عَنْ أَبِي هُرَيْرَةَ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: قَالَ اللَّهُ ﷻ: «أَنَا أَغْنَى الشُّرَكَاءِ عَنِ الشِّرْكِ، مَنْ عَمِلَ عَمَلاً أَشْرَكَ فِيهِ مَعِي غَيْرِي، تَرَكْتُهُ وَشِرْكَهُ» رواه مسلم\n\nوَعَنْ عَائِشَةَ رضي الله عنها قَالَتْ: قَالَ رَسُولُ اللَّهِ ﷺ: «مَنْ عَمِلَ عَمَلاً لَيْسَ عَلَيْهِ أَمْرُنَا فَهُوَ رَدٌّ» رواه مسلم\n\n﴿وَمَا أُمِرُوا إِلَّا لِيَعْبُدُوا اللَّهَ مُخْلِصِينَ لَهُ الدِّينَ﴾ [البينة: 5]"
+            },
+            {
+              "q": "مَا الأَرْبَعُ المَسَائِلُ الَّتِي يَجِبُ عَلَيْنَا تَعَلُّمُهَا؟",
+              "a": "الأُولَى: العِلْمُ\nوَالثَّانِيَةُ: العَمَلُ بِهِ\nوَالثَّالِثَةُ: الدَّعْوَةُ إِلَيْهِ\nوَالرَّابِعَةُ: الصَّبْرُ عَلَى الأَذَى فِيهِ",
+              "evidence": ""
+            },
+            {
+              "q": "مَا الأُصُولُ الثَّلاَثَةُ الَّتِي يَجِبُ عَلَى المُسْلِمِ مَعْرِفَتُهَا؟",
+              "a": "1- مَعْرِفَةُ العَبْدِ رَبَّهُ\n2- مَعْرِفَةُ نَبِيِّهِ ﷺ\n3- مَعْرِفَةُ دِينِ الإِسْلاَمِ بِالأَدِلَّةِ\n\nوَهِيَ الأَسْئِلَةُ الثَّلاَثَةُ الَّتِي يُسْأَلُ عَنْهَا الإِنْسَانُ فِي قَبْرِهِ",
+              "evidence": "حَدِيثُ البَرَاءِ بْنِ عَازِبٍ رضي الله عنه فِي الحَدِيثِ الطَّوِيلِ، وَفِيهِ: «فَيَأْتِيهِ مَلَكَانِ فَيُجْلِسَانِهِ فَيَقُولاَنِ لَهُ: مَنْ رَبُّكَ؟ فَيَقُولُ: رَبِّيَ اللَّهُ. فَيَقُولاَنِ لَهُ مَا دِينُكَ؟ فَيَقُولُ: دِينِيَ الإِسْلاَمُ. فَيَقُولاَنِ لَهُ: مَا هَذَا الرَّجُلُ الَّذِي بُعِثَ فِيكُمْ؟ فَيَقُولُ: هُوَ رَسُولُ اللَّهِ ﷺ» صححه الألباني"
+            },
+            {
+              "q": "مَا أَهَمِّيَّةُ الدُّعَاءِ؟",
+              "a": "الدُّعَاءُ هُوَ العِبَادَةُ",
+              "evidence": "عَنِ النُّعْمَانِ بْنِ بَشِيرٍ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: «الدُّعَاءُ هُوَ العِبَادَةُ» صححه الألباني"
+            },
+            {
+              "q": "عَلَى أَيِّ مِلَّةٍ يُولَدُ المَوْلُودُ؟",
+              "a": "عَلَى مِلَّةِ الإِسْلاَمِ (الفطرة)",
+              "evidence": "حَدِيثُ أَبِي هُرَيْرَةَ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: «مَا مِنْ مَوْلُودٍ إِلاَّ يُولَدُ عَلَى الفِطْرَةِ، فَأَبَوَاهُ يُهَوِّدَانِهِ أَوْ يُنَصِّرَانِهِ، أَوْ يُمَجِّسَانِهِ» رواه البخاري ومسلم"
+            },
+            {
+              "q": "أَيُّهُمَا أَحَبُّ إِلَى اللَّهِ المُؤْمِنُ الضَّعِيفُ أَمِ القَوِيُّ؟",
+              "a": "المُؤْمِنُ القَوِيُّ أَحَبُّ إِلَى اللَّهِ",
+              "evidence": "حَدِيثُ أَبِي هُرَيْرَةَ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: «المُؤْمِنُ القَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللَّهِ مِنَ المُؤْمِنِ الضَّعِيفِ، وَفِي كُلٍّ خَيْرٌ. احْرِصْ عَلَى مَا يَنْفَعُكَ، وَاسْتَعِنْ بِاللَّهِ وَلاَ تَعْجَزْ، وَإِنْ أَصَابَكَ شَيْءٌ، فَلاَ تَقُلْ: لَوْ أَنِّي فَعَلْتُ كَانَ كَذَا وَكَذَا، وَلَكِنْ قُلْ: قَدَّرَ اللَّهُ وَمَا شَاءَ فَعَلَ؛ فَإِنَّ (لَوْ) تَفْتَحُ عَمَلَ الشَّيْطَانِ» رواه مسلم"
+            },
+            {
+              "q": "مَا أَكْبَرُ الكَبَائِرِ؟",
+              "a": "الشِّرْكُ بِاللَّهِ، وَعُقُوقُ الوَالِدَيْنِ، وَشَهَادَةُ الزُّورِ",
+              "evidence": "عَنْ أَبِي بَكْرَةَ نُفَيْعِ بْنِ الحَارِثِ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: «أَلاَ أُنَبِّئُكُمْ بِأَكْبَرِ الكَبَائِرِ؟» ثَلاَثًا. قَالَ: «الإِشْرَاكُ بِاللَّهِ، وَعُقُوقُ الوَالِدَيْنِ، وَشَهَادَةُ الزُّورِ، أَوْ: قَوْلُ الزُّورِ» وَكَانَ رَسُولُ اللَّهِ ﷺ مُتَّكِئًا، فَجَلَسَ فَمَا زَالَ يُكَرِّرُهَا حَتَّى قُلْنَا: لَيْتَهُ سَكَتَ. رواه البخاري ومسلم"
+            },
+            {
+              "q": "مَنْ أَوْلِيَاءُ اللَّهِ؟",
+              "a": "هُمُ الَّذِينَ آمَنُوا وَكَانُوا يَتَّقُونَ",
+              "evidence": "وَالدَّلِيلُ قَوْلُهُ تَعَالَى: ﴿أَلَا إِنَّ أَوْلِيَاءَ اللَّهِ لَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ ۝ الَّذِينَ آمَنُوا وَكَانُوا يَتَّقُونَ﴾ [يونس: 62-63]"
+            }
+          ]
+        },
+        {
+          "name": "السِّيرَة",
+          "icon": "🌙",
+          "questions": [
+            {
+              "q": "مَنْ هُوَ مَلِكُ الحَبَشَةِ الَّذِي آوَى الصَّحَابَةَ ك وَدَافَعَ عَنْهُمْ؟",
+              "a": "النَّجَاشِيُّ رحمه الله",
+              "evidence": "حَدِيثُ أُمِّ سَلَمَةَ رضي الله عنها فِي قِصَّةِ الهِجْرَةِ إِلَى الحَبَشَةِ: «لَمَّا نَزَلْنَا أَرْضَ الحَبَشَةِ جَاوَرْنَا بِهَا خَيْرَ جَارٍ النَّجَاشِيَّ، أَمِنَّا عَلَى دِينِنَا وَعَبَدْنَا اللَّهَ لاَ نُؤْذَى وَلاَ نَسْمَعُ شَيْئًا نَكْرَهُهُ» صححه الألباني"
+            },
+            {
+              "q": "مَاذَا فَعَلَ النَّبِيُّ ﷺ عِنْدَمَا مَاتَ النَّجَاشِيُّ؟",
+              "a": "نَعَاهُ لِلنَّاسِ وَصَلَّى عَلَيْهِ صَلاَةَ الغَائِبِ",
+              "evidence": "حَدِيثُ أَبِي هُرَيْرَةَ رضي الله عنه أَنَّ رَسُولَ اللَّهِ ﷺ: «نَعَى النَّجَاشِيَّ فِي اليَوْمِ الَّذِي مَاتَ فِيهِ، وَخَرَجَ إِلَى المُصَلَّى، فَصَفَّ بِهِمْ وَكَبَّرَ أَرْبَعًا» رواه البخاري"
+            },
+            {
+              "q": "كَمْ لَبِثَ النَّبِيُّ ﷺ فِي مَكَّةَ بَعْدَ البِعْثَةِ؟",
+              "a": "ثَلاَثَ عَشْرَةَ سَنَةً",
+              "evidence": "حَدِيثُ ابْنِ عَبَّاسٍ رضي الله عنهما قَالَ: «أُنْزِلَ عَلَى رَسُولِ اللَّهِ ﷺ وَهُوَ ابْنُ أَرْبَعِينَ، فَمَكَثَ بِمَكَّةَ ثَلاَثَ عَشْرَةَ سَنَةً، ثُمَّ أُمِرَ بِالهِجْرَةِ فَهَاجَرَ إِلَى المَدِينَةِ فَمَكَثَ بِهَا عَشْرَ سِنِينَ، ثُمَّ تُوُفِّيَ ﷺ» رواه البخاري ومسلم"
+            },
+            {
+              "q": "مَا المَكَانُ الَّذِي اتَّخَذَهُ ﷺ لِلدَّعْوَةِ فِي بِدَايَةِ أَمْرِهِ؟",
+              "a": "دَارُ الأَرْقَمِ بْنِ أَبِي الأَرْقَمِ",
+              "evidence": ""
+            },
+            {
+              "q": "مَنْ أَوَّلُ مَنْ أَسْلَمَ مَعَ النَّبِيِّ ﷺ؟",
+              "a": "مِنَ الرِّجَالِ: أَبُو بَكْرٍ الصِّدِّيقُ رضي الله عنه\nمِنَ الصِّبْيَانِ: عَلِيُّ بْنُ أَبِي طَالِبٍ رضي الله عنه\nمِنَ النِّسَاءِ: خَدِيجَةُ بِنْتُ خُوَيْلِدٍ رضي الله عنها",
+              "evidence": "قَالَ مُحَمَّدُ بْنُ كَعْبٍ رضي الله عنه: «إِنَّ أَوَّلَ مَنْ أَسْلَمَ مِنْ هَذِهِ الأُمَّةِ بِرَسُولِ اللَّهِ خَدِيجَةُ، وَأَوَّلَ رَجُلَيْنِ أَسْلَمَا أَبُو بَكْرٍ الصِّدِّيقُ وَعَلِيٌّ، وَإِنَّ أَبَا بَكْرٍ أَوَّلُ مَنْ أَظْهَرَ إِسْلاَمَهُ» رواه الإمام أحمد/ كتاب فضائل الصحابة"
+            },
+            {
+              "q": "إِلَى أَيْنَ أُسْرِيَ بِالنَّبِيِّ ﷺ؟",
+              "a": "إِلَى بَيْتِ المَقْدِسِ",
+              "evidence": "قَالَ تَعَالَى: ﴿سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا مِّنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى الَّذِي بَارَكْنَا حَوْلَهُ﴾ [الإسراء: 1]"
+            },
+            {
+              "q": "إِلَى أَيْنَ عُرِجَ بِالنَّبِيِّ ﷺ؟",
+              "a": "عُرِجَ بِهِ ﷺ إِلَى السَّمَاءِ",
+              "evidence": ""
+            }
+          ]
+        },
+        {
+          "name": "الأَذْكَار الشَّرْعِيَّة",
+          "icon": "🤲",
+          "questions": [
+            {
+              "q": "مَاذَا تَقُولُ إِذَا أَصَابَكَ أَوِ اشْتَدَّ عَلَيْكَ أَمْرٌ؟",
+              "a": "أَقُولُ:\n«لاَ إِلَهَ إِلاَّ اللَّهُ العَظِيمُ الحَلِيمُ\nلاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ العَرْشِ الكَرِيمِ\nلاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الأَرْضِ وَرَبُّ العَرْشِ العَظِيمِ»",
+              "evidence": "عَنِ ابْنِ عَبَّاسٍ رضي الله عنهما أَنَّ النَّبِيَّ ﷺ كَانَ إِذَا حَزَبَهُ أَمْرٌ يَقُولُ ذَلِكَ. رواه البخاري ومسلم"
+            },
+            {
+              "q": "مَاذَا تَقُولُ عِنْدَ رُؤْيَةِ الهِلاَلِ أَوَّلَ الشَّهْرِ؟",
+              "a": "أَقُولُ:\n«اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالأَمْنِ وَالإِيمَانِ، وَالسَّلاَمَةِ وَالإِسْلاَمِ، رَبِّي وَرَبُّكَ اللَّهُ، هِلاَلُ رُشْدٍ وَخَيْرٍ»",
+              "evidence": "عَنْ عَبْدِ اللَّهِ بْنِ عُمَرَ رضي الله عنهما: كَانَ رَسُولُ اللَّهِ ﷺ إِذَا رَأَى الهِلاَلَ قَالَ ذَلِكَ. صححه الألباني"
+            },
+            {
+              "q": "مَا السُّورَةُ الَّتِي يُسَنُّ قِرَاءَتُهَا يَوْمَ الجُمُعَةِ وَهَلْ لَهَا وَقْتٌ مُحَدَّدٌ؟",
+              "a": "هِيَ سُورَةُ الكَهْفِ\nوَلَيْسَ لَهَا وَقْتٌ مُعَيَّنٌ\nوَوَقْتُهَا: مِنْ طُلُوعِ فَجْرِ يَوْمِ الجُمُعَةِ إِلَى غُرُوبِ الشَّمْسِ",
+              "evidence": ""
+            },
+            {
+              "q": "مَاذَا تَقُولُ لِأَهْلِكَ إِذَا أَرَدْتَ أَنْ تُسَافِرَ؟",
+              "a": "أَقُولُ لَهُمْ: «أَسْتَوْدِعُكُمُ اللَّهَ الَّذِي لاَ تَضِيعُ وَدَائِعُهُ»\n\nوَيَقُولُ المُقِيمُ لِلْمُسَافِرِ: «أَسْتَوْدِعُ اللَّهَ دِينَكَ وَأَمَانَتَكَ وَخَوَاتِيمَ عَمَلِكَ»",
+              "evidence": "عَنْ أَبِي هُرَيْرَةَ رضي الله عنه قَالَ: «وَدَّعَنِي رَسُولُ اللَّهِ ﷺ فَقَالَ: «أَسْتَوْدِعُكَ اللَّهَ الَّذِي لاَ تَضِيعُ وَدَائِعُهُ» صححه الألباني"
+            },
+            {
+              "q": "مَاذَا تَقُولُ إِذَا رَكِبْتَ لِلسَّفَرِ؟",
+              "a": "أُكَبِّرُ ثَلاَثًا، ثُمَّ أَقُولُ:\n«سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا البِرَّ وَالتَّقْوَى، وَمِنَ العَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا، وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ وَالخَلِيفَةُ فِي الأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ المَنْظَرِ، وَسُوءِ المُنْقَلَبِ فِي المَالِ وَالأَهْلِ»",
+              "evidence": "رواه مسلم"
+            },
+            {
+              "q": "مَاذَا يَقُولُ المُسَافِرُ إِذَا رَأَى قَرْيَةً أَوْ بَلْدَةً يُرِيدُ دُخُولَهَا؟",
+              "a": "أَقُولُ: «اللَّهُمَّ رَبَّ السَّمَاوَاتِ السَّبْعِ وَمَا أَظْلَلْنَ، وَرَبَّ الأَرَضِينَ السَّبْعِ وَمَا أَقْلَلْنَ، وَرَبَّ الشَّيَاطِينِ وَمَا أَضْلَلْنَ، وَرَبَّ الرِّيَاحِ وَمَا ذَرَيْنَ، فَإِنَّا نَسْأَلُكَ خَيْرَ هَذِهِ القَرْيَةِ وَخَيْرَ أَهْلِهَا، وَنَعُوذُ بِكَ مِنْ شَرِّهَا وَشَرِّ أَهْلِهَا وَشَرِّ مَا فِيهَا»",
+              "evidence": "صححه الألباني"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "المُسْتَوَى الخَامِس",
+      "sections": [
+        {
+          "name": "العَقِيدَة",
+          "icon": "📖",
+          "questions": [
+            {
+              "q": "هَلْ يَجُوزُ الذَّبْحُ لِغَيْرِ اللَّهِ؟",
+              "a": "لاَ يَجُوزُ، وَهُوَ شِرْكٌ أَكْبَرُ مُخْرِجٌ مِنَ المِلَّةِ",
+              "evidence": "قَوْلُهُ تَعَالَى: ﴿قُلْ إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ﴾\n\nوَحَدِيثُ عَلِيٍّ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: «لَعَنَ اللَّهُ مَنْ ذَبَحَ لِغَيْرِ اللَّهِ» رواه مسلم"
+            },
+            {
+              "q": "مَا حُكْمُ السِّحْرِ؟",
+              "a": "السِّحْرُ كُفْرٌ",
+              "evidence": "قَوْلُهُ تَعَالَى: ﴿وَمَا يُعَلِّمَانِ مِنْ أَحَدٍ حَتَّىٰ يَقُولَا إِنَّمَا نَحْنُ فِتْنَةٌ فَلَا تَكْفُرْ﴾ [البقرة: 102]"
+            },
+            {
+              "q": "بِمَ يَحْلِفُ المُسْلِمُ؟",
+              "a": "يَحْلِفُ بِاسْمٍ مِنْ أَسْمَاءِ اللَّهِ ﷻ أَوْ صِفَةٍ مِنْ صِفَاتِهِ",
+              "evidence": "عَنْ عَبْدِ اللَّهِ بْنِ عُمَرَ رضي الله عنهما أَنَّ النَّبِيَّ ﷺ قَالَ: «مَنْ كَانَ حَالِفًا فَلْيَحْلِفْ بِاللَّهِ أَوْ لِيَصْمُتْ» رواه البخاري"
+            },
+            {
+              "q": "مَا حُكْمُ الحَلِفِ بِغَيْرِ اللَّهِ؟",
+              "a": "الحَلِفُ بِالآبَاءِ وَالأُمَّهَاتِ وَالشَّرَفِ وَالكَعْبَةِ وَكُلُّ حَلِفٍ بِغَيْرِ اللَّهِ مُحَرَّمٌ",
+              "evidence": "قَالَ رَسُولُ اللَّهِ ﷺ: «لاَ تَحْلِفُوا بِآبَائِكُمْ، وَلاَ بِأُمَّهَاتِكُمْ، وَلاَ بِالأَنْدَادِ، وَلاَ تَحْلِفُوا إِلاَّ بِاللَّهِ، وَلاَ تَحْلِفُوا إِلاَّ وَأَنْتُمْ صَادِقُونَ» صححه الألباني\n\nوَقَالَ ﷺ: «مَنْ كَانَ حَالِفًا فَلاَ يَحْلِفْ إِلاَّ بِاللَّهِ» رواه البخاري ومسلم\n\nقَالَ بَعْضُ أَهْلِ العِلْمِ: «وَالحَلِفُ بِغَيْرِ اللَّهِ شِرْكٌ أَكْبَرُ، إِنِ اعْتَقَدَ أَنَّ المَحْلُوفَ بِهِ مُسَاوٍ لِلَّهِ تَعَالَى، فِي التَّعْظِيمِ وَالعَظَمَةِ، وَإِلاَّ فَهُوَ شِرْكٌ أَصْغَرُ»"
+            },
+            {
+              "q": "مَا حُكْمُ سَبِّ الصَّحَابَةِ؟",
+              "a": "قَالَ بَعْضُ أَهْلِ العِلْمِ: مَنْ سَبَّ عُمُومَ الصَّحَابَةِ أَوْ جُمْهُورَهُمْ كَفَرَ بِذَلِكَ، فَلاَ يُبْغِضُهُمْ إِلاَّ كَافِرٌ؛ لِأَنَّهُمْ حَمَلَةُ الشَّرِيعَةِ.\n\nوَأَمَّا سَبُّ وَاحِدٍ مِنَ الصَّحَابَةِ أَوْ أَفْرَادٍ مِنْهُمْ ك فَلَيْسَ كُفْرًا، وَلَكِنَّهُ فِسْقٌ، يَسْتَحِقُّ أَنْ يُعَزَّرَ فَاعِلُهُ وَيُؤَدَّبَ",
+              "evidence": ""
+            },
+            {
+              "q": "مَا عُقُوبَةُ مَنْ أَتَى كَاهِنًا أَوْ عَرَّافًا؟",
+              "a": "لاَ تُقْبَلُ لَهُ صَلاَةٌ أَرْبَعِينَ لَيْلَةً\nوَإِذَا صَدَّقَهُ فَقَدْ كَفَرَ بِمَا أُنْزِلَ عَلَى مُحَمَّدٍ ﷺ",
+              "evidence": "عَنْ بَعْضِ أَزْوَاجِ النَّبِيِّ رضي الله عنهن عَنِ النَّبِيِّ ﷺ قَالَ: «مَنْ أَتَى عَرَّافًا فَسَأَلَهُ عَنْ شَيْءٍ لَمْ تُقْبَلْ لَهُ صَلاَةٌ أَرْبَعِينَ لَيْلَةً» رواه مسلم\n\nوَعَنْ أَبِي هُرَيْرَةَ رضي الله عنه عَنِ النَّبِيِّ ﷺ قَالَ: «مَنْ أَتَى كَاهِنًا فَصَدَّقَهُ بِمَا يَقُولُ فَقَدْ كَفَرَ بِمَا أُنْزِلَ عَلَى مُحَمَّدٍ ﷺ» صححه الألباني"
+            },
+            {
+              "q": "هَلْ يَجُوزُ تَعْلِيقُ التَّمَائِمِ؟",
+              "a": "لاَ يَجُوزُ هَذَا العَمَلُ؛ لِأَنَّهُ مِنَ الأُمُورِ الَّتِي نَهَى عَنْهَا النَّبِيُّ ﷺ",
+              "evidence": "لِقَوْلِهِ ﷺ: «مَنْ تَعَلَّقَ تَمِيمَةً فَلاَ أَتَمَّ اللَّهُ لَهُ، وَمَنْ تَعَلَّقَ وَدَعَةً فَلاَ وَدَعَ اللَّهُ لَهُ»\n\nوَفِي رِوَايَةٍ: «مَنْ تَعَلَّقَ تَمِيمَةً فَقَدْ أَشْرَكَ» صححه الألباني"
+            },
+            {
+              "q": "مَا التَّوَكُّلُ؟",
+              "a": "هُوَ صِدْقُ اعْتِمَادِ القَلْبِ عَلَى اللَّهِ تَعَالَى فِي جَلْبِ المَنَافِعِ وَدَفْعِ المَضَارِّ، مَعَ فِعْلِ الأَسْبَابِ الشَّرْعِيَّةِ",
+              "evidence": "قَوْلُهُ تَعَالَى: ﴿وَعَلَى اللَّهِ فَتَوَكَّلُوا إِن كُنتُم مُّؤْمِنِينَ﴾ [المائدة: 23]\n\nوَحَدِيثُ عُمَرَ بْنِ الخَطَّابِ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: «لَوْ أَنَّكُمْ كُنْتُمْ تَوَكَّلُونَ عَلَى اللَّهِ حَقَّ تَوَكُّلِهِ لَرُزِقْتُمْ كَمَا يُرْزَقُ الطَّيْرُ تَغْدُو خِمَاصًا وَتَرُوحُ بِطَانًا» صححه الألباني"
+            },
+            {
+              "q": "مَا حُكْمُ سَبِّ اللَّهِ وَسَبِّ رَسُولِهِ وَدِينِهِ؟",
+              "a": "كُفْرٌ مُخْرِجٌ مِنَ المِلَّةِ",
+              "evidence": "وَالدَّلِيلُ قَوْلُهُ تَعَالَى: ﴿قُلْ أَبِاللَّهِ وَآيَاتِهِ وَرَسُولِهِ كُنتُمْ تَسْتَهْزِئُونَ ۝ لَا تَعْتَذِرُوا قَدْ كَفَرْتُم بَعْدَ إِيمَانِكُمْ﴾ [التوبة: 65-66]"
+            },
+            {
+              "q": "مَا الكُفْرُ الأَصْغَرُ، وَمَا حُكْمُهُ؟",
+              "a": "هُوَ: كُلُّ مَعْصِيَةٍ وَرَدَ فِي الشَّرْعِ تَسْمِيَتُهَا كُفْرًا، وَلَمْ تَصِلْ إِلَى حَدِّ الكُفْرِ الأَكْبَرِ؛ وَسُمِّيَتْ كُفْرًا لِأَنَّهَا مِنْ خِصَالِ الكُفْرِ.\n\nحُكْمُهُ: مُحَرَّمٌ، وَذَنْبٌ عَظِيمٌ، وَهُوَ أَعْظَمُ إِثْمًا مِنَ الكَبَائِرِ، لَكِنَّهُ لاَ يُخْرِجُ صَاحِبَهُ مِنْ مِلَّةِ الإِسْلاَمِ",
+              "evidence": ""
+            },
+            {
+              "q": "مَا الفَرْقُ بَيْنَ الكُفْرِ الأَكْبَرِ وَالكُفْرِ الأَصْغَرِ؟ وَاذْكُرْ مَرَاتِبَ الذُّنُوبِ",
+              "a": "الفَرْقُ بَيْنَ الكُفْرِ الأَكْبَرِ وَالكُفْرِ الأَصْغَرِ:\n\nالكُفْرُ الأَكْبَرُ:\n• يُخْرِجُ مِنْ مِلَّةِ الإِسْلاَمِ\n• يُحْبِطُ الأَعْمَالَ\n• لاَ يَجْتَمِعُ مَعَ الإِيمَانِ\n• صَاحِبُهُ يُخَلَّدُ فِي النَّارِ إِنْ مَاتَ عَلَيْهِ\n\nالكُفْرُ الأَصْغَرُ:\n• لاَ يُخْرِجُ مِنْ مِلَّةِ الإِسْلاَمِ\n• لاَ يُحْبِطُ الأَعْمَالَ\n• قَدْ يَجْتَمِعُ مَعَ الإِيمَانِ\n• لاَ يُخَلَّدُ صَاحِبُهُ فِي النَّارِ\n\nمَرَاتِبُ الذُّنُوبِ: الكُفْرُ الأَكْبَرُ ثُمَّ الكُفْرُ الأَصْغَرُ ثُمَّ البِدْعَةُ ثُمَّ كَبَائِرُ الذُّنُوبِ ثُمَّ صَغَائِرُ الذُّنُوبِ",
+              "evidence": ""
+            },
+            {
+              "q": "هَلْ يَجُوزُ لِكُلِّ مُسْلِمٍ أَنْ يُكَفِّرَ أَوْ يُفَسِّقَ أَوْ يُبَدِّعَ المُسْلِمِينَ؟",
+              "a": "لاَ يَجُوزُ. قَالَ بَعْضُ أَهْلِ العِلْمِ: «أَمْرُ التَّكْفِيرِ، وَالتَّفْسِيقِ، وَالتَّبْدِيعِ، هَذَا يُرَدُّ إِلَى أَهْلِ العِلْمِ، الَّذِينَ يَعْرِفُونَ مَتَى يَكْفُرُ المُسْلِمُ وَمَتَى يَرْتَدُّ عَنْ دِينِهِ، وَيُعَالِجُونَ الأَمْرَ بِمَا يَقْتَضِيهِ مِنَ العِلاَجِ»",
+              "evidence": ""
+            },
+            {
+              "q": "مَا السَّبْعُ المُوبِقَاتُ؟",
+              "a": "هي السبع المهلكات:\n1. الشِّرْكُ بِاللَّهِ\n2. السِّحْرُ\n3. قَتْلُ النَّفْسِ الَّتِي حَرَّمَ اللَّهُ إِلاَّ بِالحَقِّ\n4. أَكْلُ مَالِ اليَتِيمِ\n5. أَكْلُ الرِّبَا\n6. التَّوَلِّي يَوْمَ الزَّحْفِ\n7. قَذْفُ المُحْصَنَاتِ الغَافِلاَتِ المُؤْمِنَاتِ",
+              "evidence": "قَالَ النَّبِيُّ ﷺ: «اجْتَنِبُوا السَّبْعَ المُوبِقَاتِ. قِيلَ: يَا رَسُولَ اللَّهِ، وَمَا هُنَّ؟ قَالَ: الشِّرْكُ بِاللَّهِ، وَالسِّحْرُ، وَقَتْلُ النَّفْسِ الَّتِي حَرَّمَ اللَّهُ إِلاَّ بِالحَقِّ، وَأَكْلُ مَالِ اليَتِيمِ، وَأَكْلُ الرِّبَا، وَالتَّوَلِّي يَوْمَ الزَّحْفِ، وَقَذْفُ المُحْصَنَاتِ الغَافِلاَتِ المُؤْمِنَاتِ» رواه البخاري ومسلم"
+            },
+            {
+              "q": "مَا العَقِيدَةُ الصَّحِيحَةُ فِي عِيسَى ابْنِ مَرْيَمَ ن؟",
+              "a": "أَنَّهُ عَبْدُ اللَّهِ وَرَسُولُهُ، وَكَلِمَتُهُ أَلْقَاهَا إِلَى مَرْيَمَ وَرُوحٌ مِنْهُ",
+              "evidence": "قَالَ اللَّهُ تَعَالَى: ﴿إِنَّمَا الْمَسِيحُ عِيسَى ابْنُ مَرْيَمَ رَسُولُ اللَّهِ وَكَلِمَتُهُ أَلْقَاهَا إِلَىٰ مَرْيَمَ وَرُوحٌ مِّنْهُ﴾ [النساء: 171]"
+            }
+          ]
+        },
+        {
+          "name": "السِّيرَة",
+          "icon": "🌙",
+          "questions": [
+            {
+              "q": "مَا الدَّابَّةُ الَّتِي أُسْرِيَ بِالنَّبِيِّ ﷺ عَلَيْهَا؟",
+              "a": "البُرَاقُ",
+              "evidence": "حَدِيثُ أَنَسِ بْنِ مَالِكٍ رضي الله عنه قَالَ: قَالَ النَّبِيُّ ﷺ: «وَأُتِيتُ بِدَابَّةٍ أَبْيَضَ، دُونَ البَغْلِ وَفَوْقَ الحِمَارِ - البُرَاقُ - فَانْطَلَقْتُ مَعَ جِبْرِيلَ حَتَّى أَتَيْنَا السَّمَاءَ الدُّنْيَا» رواه البخاري ومسلم"
+            },
+            {
+              "q": "مَا اسْمُ نَاقَةِ النَّبِيِّ ﷺ الَّتِي هَاجَرَ عَلَيْهَا؟",
+              "a": "القَصْوَاءُ",
+              "evidence": "حَدِيثُ ابْنِ عُمَرَ رضي الله عنهما: «أَرْدَفَ النَّبِيُّ ﷺ أُسَامَةَ عَلَى القَصْوَاءِ» رواه البخاري"
+            },
+            {
+              "q": "مَا المَسْجِدُ الَّذِي كَانَ يَزُورُهُ النَّبِيُّ ﷺ كُلَّ سَبْتٍ رَاكِبًا وَمَاشِيًا؟",
+              "a": "مَسْجِدُ قُبَاءَ",
+              "evidence": "حَدِيثُ ابْنِ عُمَرَ رضي الله عنهما قَالَ: «كَانَ النَّبِيُّ ﷺ يَأْتِي مَسْجِدَ قُبَاءٍ كُلَّ سَبْتٍ مَاشِيًا وَرَاكِبًا» وَكَانَ عَبْدُ اللَّهِ بْنُ عُمَرَ يَفْعَلُهُ. رواه البخاري ومسلم"
+            },
+            {
+              "q": "مَا فَضْلُ الصَّلاَةِ فِي مَسْجِدِ قُبَاءَ؟",
+              "a": "أَجْرُ عُمْرَةٍ",
+              "evidence": "ثَبَتَ عَنْ رَسُولِ اللَّهِ ﷺ أَنَّهُ قَالَ: «مَنْ تَطَهَّرَ فِي بَيْتِهِ، ثُمَّ أَتَى مَسْجِدَ قُبَاءٍ فَصَلَّى فِيهِ صَلاَةً، كَانَ لَهُ كَأَجْرِ عُمْرَةٍ» صححه الألباني"
+            },
+            {
+              "q": "مَنِ العَشَرَةُ المُبَشَّرُونَ بِالجَنَّةِ؟",
+              "a": "هُمُ الخُلَفَاءُ الرَّاشِدُونَ الأَرْبَعَةُ:\n1. أَبُو بَكْرٍ الصِّدِّيقُ\n2. عُمَرُ بْنُ الخَطَّابِ\n3. عُثْمَانُ بْنُ عَفَّانَ\n4. عَلِيُّ بْنُ أَبِي طَالِبٍ\nوَ:\n5. طَلْحَةُ بْنُ عُبَيْدِ اللَّهِ\n6. الزُّبَيْرُ بْنُ العَوَّامِ\n7. عَبْدُ الرَّحْمَنِ بْنُ عَوْفٍ\n8. سَعْدُ بْنُ أَبِي وَقَّاصٍ\n9. سَعِيدُ بْنُ زَيْدٍ\n10. أَبُو عُبَيْدَةَ بْنُ الجَرَّاحِ\nرَضِيَ اللَّهُ عَنْهُمْ أَجْمَعِينَ",
+              "evidence": ""
+            },
+            {
+              "q": "مَنِ الَّذِي سَحَرَ النَّبِيَّ ﷺ؟",
+              "a": "لَبِيدُ بْنُ الأَعْصَمِ اليَهُودِيُّ",
+              "evidence": "حَدِيثُ عَائِشَةَ رضي الله عنها قَالَتْ: «سَحَرَ رَسُولَ اللَّهِ ﷺ رَجُلٌ مِنْ بَنِي زُرَيْقٍ يُقَالُ لَهُ: لَبِيدُ بْنُ الأَعْصَمِ» رواه البخاري ومسلم"
+            },
+            {
+              "q": "مَا أَشْهَرُ غَزَوَاتِ النَّبِيِّ ﷺ؟",
+              "a": "أَشْهَرُهَا:\n• غَزْوَةُ بَدْرٍ\n• غَزْوَةُ أُحُدٍ\n• غَزْوَةُ الخَنْدَقِ\n• غَزْوَةُ خَيْبَرَ\n• غَزْوَةُ مُؤْتَةَ\n• فَتْحُ مَكَّةَ\n• غَزْوَةُ حُنَيْنٍ\n• غَزْوَةُ تَبُوكَ",
+              "evidence": ""
+            },
+            {
+              "q": "مَنِ الصَّحَابَةُ الثَّلاَثَةُ الَّذِينَ عَيَّنَهُمْ رَسُولُ اللَّهِ ﷺ قَادَةً لِغَزْوَةِ مُؤْتَةَ؟",
+              "a": "هُمْ:\n1. زَيْدُ بْنُ حَارِثَةَ\n2. جَعْفَرُ بْنُ أَبِي طَالِبٍ\n3. عَبْدُ اللَّهِ بْنُ رَوَاحَةَ ك",
+              "evidence": ""
+            },
+            {
+              "q": "مَتَى كَانَتْ غَزْوَةُ بَدْرٍ وَأُحُدٍ وَالخَنْدَقِ؟",
+              "a": "غَزْوَةُ بَدْرٍ: فِي السَّنَةِ 2 هـ\n• عَدَدُ المُسْلِمِينَ: ثَلاَثُمِائَةٍ وَبِضْعَةَ عَشَرَ رَجُلاً\n• عَدَدُ المُشْرِكِينَ: أَلْفُ مُقَاتِلٍ\n\nغَزْوَةُ أُحُدٍ: فِي السَّنَةِ 3 هـ\n• عَدَدُ المُسْلِمِينَ: أَلْفُ مُقَاتِلٍ\n• عَدَدُ المُشْرِكِينَ: ثَلاَثَةُ آلاَفِ مُقَاتِلٍ\n\nغَزْوَةُ الخَنْدَقِ: فِي السَّنَةِ 5 هـ\n• عَدَدُ المُسْلِمِينَ: ثَلاَثَةُ آلاَفِ مُقَاتِلٍ\n• عَدَدُ المُشْرِكِينَ: عَشَرَةُ آلاَفِ مُقَاتِلٍ",
+              "evidence": ""
+            },
+            {
+              "q": "مَتَى كَانَتْ غَزْوَةُ خَيْبَرَ وَمُؤْتَةَ وَحُنَيْنٍ؟",
+              "a": "غَزْوَةُ خَيْبَرَ: فِي السَّنَةِ 7 هـ\n• عَدَدُ المُسْلِمِينَ: أَلْفٌ وَأَرْبَعُمِائَةِ مُقَاتِلٍ\n\nغَزْوَةُ مُؤْتَةَ: فِي شَهْرِ جُمَادَى الأُولَى السَّنَةِ 8 هـ\n• عَدَدُ المُسْلِمِينَ: ثَلاَثَةُ آلاَفِ مُقَاتِلٍ\n• عَدَدُ المُشْرِكِينَ: مِائَتَا أَلْفِ مُقَاتِلٍ\n\nغَزْوَةُ حُنَيْنٍ: فِي شَهْرِ شَوَّالٍ السَّنَةِ 8 هـ\n• عَدَدُ المُسْلِمِينَ: اثْنَا عَشَرَ أَلْفَ مُقَاتِلٍ\n• عَدَدُ المُشْرِكِينَ: عِشْرُونَ أَلْفَ مُقَاتِلٍ",
+              "evidence": ""
+            },
+            {
+              "q": "مَتَى كَانَتْ غَزْوَةُ تَبُوكَ؟",
+              "a": "غَزْوَةُ تَبُوكَ: فِي شَهْرِ رَجَبٍ مِنَ السَّنَةِ 9 هـ\n• عَدَدُ المُسْلِمِينَ: ثَلاَثُونَ أَلْفَ مُقَاتِلٍ\n• عَدَدُ الكُفَّارِ مِنَ الرُّومِ: أَرْبَعُونَ أَلْفًا",
+              "evidence": ""
+            }
+          ]
+        },
+        {
+          "name": "الأَذْكَار الشَّرْعِيَّة",
+          "icon": "🤲",
+          "questions": [
+            {
+              "q": "مَاذَا تَقُولُ عِنْدَ الدُّخُولِ لِلسُّوقِ؟",
+              "a": "أَقُولُ:\n«لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ المُلْكُ، وَلَهُ الحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ حَيٌّ لاَ يَمُوتُ، بِيَدِهِ الخَيْرُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ»\n\nمَنْ دَخَلَ السُّوقَ فَقَالَ هَذَا الذِّكْرَ: «كَتَبَ اللَّهُ لَهُ أَلْفَ أَلْفِ حَسَنَةٍ، وَمَحَا عَنْهُ أَلْفَ أَلْفِ سَيِّئَةٍ، وَرَفَعَ لَهُ أَلْفَ أَلْفِ دَرَجَةٍ، وَبَنَى لَهُ بَيْتًا فِي الجَنَّةِ»",
+              "evidence": "صححه الألباني"
+            },
+            {
+              "q": "مَاذَا تَقُولُ إِذَا نَزَلْتَ مَنْزِلاً مَا عِنْدَ السَّفَرِ أَوْ تَغْيِيرِ المَكَانِ؟",
+              "a": "أَقُولُ: «أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ»",
+              "evidence": "عَنْ خَوْلَةَ بِنْتِ حَكِيمٍ رضي الله عنها قَالَتْ: سَمِعْتُ رَسُولَ اللَّهِ ﷺ يَقُولُ: «مَنْ نَزَلَ مَنْزِلاً ثُمَّ قَالَ: أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ، لَمْ يَضُرَّهُ شَيْءٌ حَتَّى يَرْتَحِلَ مِنْ مَنْزِلِهِ ذَلِكَ» رواه مسلم"
+            },
+            {
+              "q": "كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ ثَقِيلَتَانِ فِي المِيزَانِ حَبِيبَتَانِ إِلَى الرَّحْمَنِ، مَا هُمَا؟",
+              "a": "هُمَا:\n«سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ العَظِيمِ»",
+              "evidence": "عَنْ أَبِي هُرَيْرَةَ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: «كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي المِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ، سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ العَظِيمِ» متفق عليه"
+            },
+            {
+              "q": "مَا الدُّعَاءُ الَّذِي يُقَالُ فِي لَيْلَةِ القَدْرِ؟",
+              "a": "أَقُولُ: «اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ العَفْوَ فَاعْفُ عَنِّي»",
+              "evidence": "عَنْ عَائِشَةَ رضي الله عنها قَالَتْ: قُلْتُ: «يَا رَسُولَ اللَّهِ أَرَأَيْتَ إِنْ وَافَقْتُ لَيْلَةَ القَدْرِ مَا أَدْعُو؟ قَالَ: تَقُولِينَ: اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ العَفْوَ فَاعْفُ عَنِّي» صححه الألباني"
+            },
+            {
+              "q": "مَاذَا تَقُولُ بَعْدَ الأَذَانِ؟",
+              "a": "أَقُولُ مِثْلَمَا يَقُولُ المُؤَذِّنُ، ثُمَّ أُصَلِّي عَلَى النَّبِيِّ ﷺ، ثُمَّ أَقُولُ:\n«اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلاَةِ القَائِمَةِ، آتِ مُحَمَّدًا الوَسِيلَةَ وَالفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ»",
+              "evidence": "عَنْ جَابِرٍ رضي الله عنه أَنَّ رَسُولَ اللَّهِ ﷺ قَالَ: «مَنْ قَالَ حِينَ يَسْمَعُ النِّدَاءَ ذَلِكَ حَلَّتْ لَهُ شَفَاعَتِي يَوْمَ القِيَامَةِ» رواه البخاري"
+            },
+            {
+              "q": "مَا هُوَ دُعَاءُ الاسْتِفْتَاحِ لِلصَّلاَةِ؟",
+              "a": "هُوَ الدُّعَاءُ الَّذِي يُقَالُ بَعْدَ تَكْبِيرَةِ الإِحْرَامِ وَقَبْلَ الفَاتِحَةِ:\n\n«اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ، كَمَا بَاعَدْتَ بَيْنَ المَشْرِقِ وَالمَغْرِبِ، اللَّهُمَّ نَقِّنِي مِنَ الخَطَايَا كَمَا يُنَقَّى الثَّوْبُ الأَبْيَضُ مِنَ الدَّنَسِ، اللَّهُمَّ اغْسِلْنِي مِنْ خَطَايَايَ بِالمَاءِ وَالثَّلْجِ وَالبَرَدِ»",
+              "evidence": "عَنْ أَبِي هُرَيْرَةَ رضي الله عنه قَالَ: «كَانَ رَسُولُ اللَّهِ ﷺ يَسْكُتُ بَيْنَ التَّكْبِيرِ وَبَيْنَ القِرَاءَةِ إِسْكَاتَةً... إِسْكَاتُكَ بَيْنَ التَّكْبِيرِ وَالقِرَاءَةِ مَا تَقُولُ؟ قَالَ: أَقُولُ ذَلِكَ» متفق عليه"
+            },
+            {
+              "q": "مَا صِفَةُ الرُّقْيَةِ الشَّرْعِيَّةِ؟",
+              "a": "مِنَ القُرْآنِ الكَرِيمِ:\n• قِرَاءَةُ الفَاتِحَةِ، وَالمُعَوِّذَاتِ، وَآيَةِ الكُرْسِيِّ، وَالقُرْآنُ كُلُّهُ شِفَاءٌ\n\nوَمِنَ الأَدْعِيَةِ الوَارِدَةِ فِي السُّنَّةِ:\n• «اللَّهُمَّ رَبَّ النَّاسِ، أَذْهِبِ البَأْسَ، اشْفِ أَنْتَ الشَّافِي، لاَ شِفَاءَ إِلاَّ شِفَاؤُكَ، شِفَاءً لاَ يُغَادِرُ سَقَمًا» (ثلاث مرات)\n• «بِسْمِ اللَّهِ أَرْقِيكَ مِنْ كُلِّ شَيْءٍ يُؤْذِيكَ، وَمِنْ شَرِّ كُلِّ نَفْسٍ أَوْ عَيْنِ حَاسِدٍ اللَّهُ يَشْفِيكَ، بِسْمِ اللَّهِ أَرْقِيكَ»\n• «بِسْمِ اللَّهِ» ثَلاَثًا، ثُمَّ «أَعُوذُ بِعِزَّةِ اللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ» (سبع مرات)\n• «أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ وَمِنْ كُلِّ عَيْنٍ لاَمَّةٍ»\n\nوَيَنْفُثُ عَلَى المَرِيضِ على مَحَلِّ المَرَضِ، وَيَدْعُو لَهُ، وَيَنْفُثُ عَلَيْهِ مِنْ رِيقِهِ",
+              "evidence": ""
+            },
+            {
+              "q": "مَتَى تُقَالُ أَذْكَارُ الصَّبَاحِ وَالمَسَاءِ؟",
+              "a": "تُقَالُ أَذْكَارُ الصَّبَاحِ:\nمِنْ بَعْدِ صَلاَةِ الصُّبْحِ إِلَى طُلُوعِ الشَّمْسِ\n\nوَأَذْكَارُ المَسَاءِ:\nمِنْ بَعْدِ صَلاَةِ العَصْرِ إِلَى غُرُوبِ الشَّمْسِ\n\nوَالأَمْرُ فِي ذَلِكَ وَاسِعٌ، فَإِنْ نَسِيَ المُسْلِمُ أَوْ حَصَلَ لَهُ مَانِعٌ، جَازَ لَهُ أَنْ يُؤَخِّرَهَا، وَلَوْ كَانَ بَعْدَ طُلُوعِ الشَّمْسِ أَوْ بَعْدَ غُرُوبِهَا",
+              "evidence": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+// Render levels nav
+const levelsNav = document.getElementById('levelsNav');
+DATA.levels.forEach((level, idx) => {
+  const tab = document.createElement('button');
+  tab.className = 'level-tab' + (idx === 0 ? ' active' : '');
+  tab.dataset.level = level.number;
+  tab.textContent = level.title;
+  tab.addEventListener('click', () => switchLevel(level.number));
+  levelsNav.appendChild(tab);
+});
+
+// Render levels
+const container = document.getElementById('levelsContainer');
+DATA.levels.forEach((level, idx) => {
+  const levelDiv = document.createElement('section');
+  levelDiv.className = 'level' + (idx === 0 ? ' active' : '');
+  levelDiv.dataset.level = level.number;
+
+  const header = document.createElement('div');
+  header.className = 'level-header';
+  header.innerHTML = '<h2>' + level.title + '</h2>';
+  levelDiv.appendChild(header);
+
+  level.sections.forEach(section => {
+    const sectionDiv = document.createElement('div');
+    sectionDiv.className = 'section';
+
+    const sHeader = document.createElement('div');
+    sHeader.className = 'section-header';
+    sHeader.innerHTML = `
+      <span class="section-icon">${section.icon}</span>
+      <h3>${section.name}</h3>
+      <span class="section-toggle">▼</span>
+    `;
+    sHeader.addEventListener('click', () => sectionDiv.classList.toggle('collapsed'));
+    sectionDiv.appendChild(sHeader);
+
+    const sBody = document.createElement('div');
+    sBody.className = 'section-body';
+
+    section.questions.forEach((qa, qIdx) => {
+      const card = document.createElement('div');
+      card.className = 'qa-card';
+
+      const qDiv = document.createElement('div');
+      qDiv.className = 'question';
+      qDiv.innerHTML = `
+        <span class="q-num">${qIdx + 1}</span>
+        <span class="q-text">${qa.q}</span>
+        <span class="q-arrow">▼</span>
+      `;
+      qDiv.addEventListener('click', () => card.classList.toggle('open'));
+      card.appendChild(qDiv);
+
+      const ans = document.createElement('div');
+      ans.className = 'answer';
+      const ansInner = document.createElement('div');
+      ansInner.className = 'answer-inner';
+      ansInner.innerHTML = `
+        <span class="answer-label">✦ الجواب</span>
+        <div class="answer-text">${escapeHTML(qa.a)}</div>
+        ${qa.evidence ? `
+          <div class="evidence">
+            <span class="evidence-label">📖 الدليل والمرجع</span>
+            <div>${escapeHTML(qa.evidence)}</div>
+          </div>
+        ` : ''}
+      `;
+      ans.appendChild(ansInner);
+      card.appendChild(ans);
+      sBody.appendChild(card);
+    });
+
+    sectionDiv.appendChild(sBody);
+    levelDiv.appendChild(sectionDiv);
+  });
+
+  container.appendChild(levelDiv);
+});
+
+function escapeHTML(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function switchLevel(num) {
+  document.querySelectorAll('.level-tab').forEach(t => {
+    t.classList.toggle('active', parseInt(t.dataset.level) === num);
+  });
+  document.querySelectorAll('.level').forEach(l => {
+    l.classList.toggle('active', parseInt(l.dataset.level) === num);
+  });
+  // close all open cards
+  document.querySelectorAll('.qa-card.open').forEach(c => c.classList.remove('open'));
+  // scroll to top of main
+  document.querySelector('main').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// Search
+const searchInput = document.getElementById('search');
+const noResults = document.getElementById('noResults');
+let searchTimeout;
+searchInput.addEventListener('input', () => {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(performSearch, 200);
+});
+
+function performSearch() {
+  const term = searchInput.value.trim();
+  const cards = document.querySelectorAll('.qa-card');
+  const sections = document.querySelectorAll('.section');
+  const levels = document.querySelectorAll('.level');
+  const tabs = document.querySelectorAll('.level-tab');
+
+  if (!term) {
+    // restore
+    cards.forEach(c => {
+      c.classList.remove('hidden', 'open');
+      // restore original text
+      const qText = c.querySelector('.q-text');
+      qText.innerHTML = qText.dataset.original || qText.innerHTML;
+    });
+    sections.forEach(s => s.classList.remove('hidden'));
+    levels.forEach((l, i) => l.classList.toggle('active', i === 0));
+    tabs.forEach((t, i) => t.classList.toggle('active', i === 0));
+    noResults.classList.add('hidden');
+    return;
+  }
+
+  const lowerTerm = normalizeArabic(term);
+  let totalMatches = 0;
+
+  // Show all levels during search
+  levels.forEach(l => l.classList.add('active'));
+  tabs.forEach(t => t.classList.remove('active'));
+
+  cards.forEach(card => {
+    const qText = card.querySelector('.q-text');
+    const ansText = card.querySelector('.answer-text');
+    const evidEl = card.querySelector('.evidence');
+
+    if (!qText.dataset.original) qText.dataset.original = qText.innerHTML;
+
+    const fullText = normalizeArabic(qText.textContent + ' ' + ansText.textContent + ' ' + (evidEl ? evidEl.textContent : ''));
+
+    if (fullText.includes(lowerTerm)) {
+      card.classList.remove('hidden');
+      card.classList.add('open');
+      qText.innerHTML = highlightText(qText.dataset.original, term);
+      totalMatches++;
+    } else {
+      card.classList.add('hidden');
+      card.classList.remove('open');
+    }
+  });
+
+  // hide empty sections / levels
+  sections.forEach(s => {
+    const visibleCards = s.querySelectorAll('.qa-card:not(.hidden)');
+    s.classList.toggle('hidden', visibleCards.length === 0);
+    s.classList.remove('collapsed');
+  });
+
+  levels.forEach(l => {
+    const visibleSec = l.querySelectorAll('.section:not(.hidden)');
+    if (visibleSec.length === 0) l.classList.remove('active');
+  });
+
+  noResults.classList.toggle('hidden', totalMatches > 0);
+}
+
+function normalizeArabic(s) {
+  return s.toLowerCase()
+    .replace(/[إأآا]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/[\u064B-\u065F\u0670]/g, '') // remove diacritics
+    .replace(/\s+/g, ' ');
+}
+
+function highlightText(html, term) {
+  const normTerm = normalizeArabic(term);
+  if (!normTerm) return html;
+  // Simple wrap based on normalized matching - we wrap original substrings whose normalized form contains the term
+  // For simplicity, do a basic case-insensitive match on raw
+  try {
+    const regex = new RegExp('(' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+    return html.replace(regex, '<span class="highlight">$1</span>');
+  } catch(e) { return html; }
+}
+
+// Expand / collapse all
+document.getElementById('expandAll').addEventListener('click', () => {
+  document.querySelectorAll('.level.active .qa-card').forEach(c => c.classList.add('open'));
+  document.querySelectorAll('.level.active .section').forEach(s => s.classList.remove('collapsed'));
+});
+
+document.getElementById('collapseAll').addEventListener('click', () => {
+  document.querySelectorAll('.qa-card').forEach(c => c.classList.remove('open'));
+});
+
+// Theme toggle
+const themeBtn = document.getElementById('themeToggle');
+const savedTheme = localStorage.getItem('kunooz-theme');
+if (savedTheme === 'dark') {
+  document.documentElement.setAttribute('data-theme', 'dark');
+  themeBtn.textContent = '☀️';
+}
+themeBtn.addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  if (cur === 'dark') {
+    document.documentElement.removeAttribute('data-theme');
+    themeBtn.textContent = '🌙';
+    localStorage.setItem('kunooz-theme', 'light');
+  } else {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    themeBtn.textContent = '☀️';
+    localStorage.setItem('kunooz-theme', 'dark');
+  }
+});
+
+// Scroll to top
+const scrollTopBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', () => {
+  scrollTopBtn.classList.toggle('show', window.scrollY > 400);
+});
+scrollTopBtn.addEventListener('click', () => {
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+
+// Keyboard shortcut: / to focus search
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+    e.preventDefault();
+    searchInput.focus();
+  }
+  if (e.key === 'Escape') {
+    searchInput.value = '';
+    performSearch();
+    searchInput.blur();
+  }
+});
+
+// Number animation
+function animateNumber(el) {
+  const target = parseInt(el.textContent);
+  if (isNaN(target)) return;
+  let cur = 0;
+  const step = Math.max(1, Math.floor(target / 30));
+  const interval = setInterval(() => {
+    cur += step;
+    if (cur >= target) { cur = target; clearInterval(interval); }
+    el.textContent = cur;
+  }, 30);
+}
+document.querySelectorAll('.stat-card .num').forEach(animateNumber);
+</script>
+</body>
+</html>
